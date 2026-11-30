@@ -112,6 +112,7 @@ if (storyForm && menuForm) {
       story.focus();
     } else {
       label.removeAttribute("for");
+      requestAnimationFrame(resizeCanvas);
     }
     clearError();
   }
@@ -130,6 +131,13 @@ if (storyForm && menuForm) {
   });
 
   // canvas
+  const canvasWrap = canvas.parentElement;
+
+  function getLogicalSize() {
+    const r = canvasWrap.getBoundingClientRect();
+    return { w: r.width, h: r.height };
+  }
+
   function setStyle(s) {
     ctx.strokeStyle = s.color;
     ctx.fillStyle = s.color;
@@ -154,26 +162,32 @@ if (storyForm && menuForm) {
   }
 
   function redraw() {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const { w, h } = getLogicalSize();
     ctx.clearRect(0, 0, w, h);
     strokes.forEach((s) => drawStroke(s, w, h));
   }
 
   function resizeCanvas() {
-    const r = canvas.getBoundingClientRect();
+    if (drawArea.hidden) return;
+    const r = canvasWrap.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(r.width * dpr);
-    canvas.height = Math.round(r.height * dpr);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.min(Math.round(r.width * dpr), 2048);
+    const targetH = Math.min(Math.round(r.height * dpr), 2048);
+
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     redraw();
   }
 
-  new ResizeObserver(resizeCanvas).observe(canvas);
+  new ResizeObserver(resizeCanvas).observe(canvasWrap);
 
   const toPoint = (e) => {
-    const r = canvas.getBoundingClientRect();
+    const r = canvasWrap.getBoundingClientRect();
     return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   };
 
@@ -185,18 +199,18 @@ if (storyForm && menuForm) {
   canvas.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
+    const { w, h } = getLogicalSize();
     current = { color, size: brushSize, points: [toPoint(e)] };
     strokes.push(current);
     redoStack = [];
-    drawStroke(current, canvas.clientWidth, canvas.clientHeight);
+    drawStroke(current, w, h);
     updateTools();
     clearError();
   });
 
   canvas.addEventListener("pointermove", (e) => {
     if (!current) return;
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const { w, h } = getLogicalSize();
     const prev = current.points.at(-1);
     const p = toPoint(e);
     current.points.push(p);

@@ -1195,14 +1195,22 @@ body {
 .canvas-wrap {
   position: relative;
   flex: 1;
-  min-width: 0;
-  min-height: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background-color: var(--cream);
   background-image: radial-gradient(circle, #d8c9b6 1px, transparent 1.6px);
   background-size: 22px 22px;
   border: 2px solid var(--field-bg);
   border-radius: 0.75rem;
+}
+
+#draw-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
 }
 
 .draw-bar {
@@ -1414,6 +1422,39 @@ body {
   padding: 3rem 1.6rem;
   background-color: var(--bg-color, #f6eedf);
   color: var(--ink, #2b1b14);
+}
+
+/* Perbesar teks & proporsi struk khusus di halaman History */
+.history-sect .struk {
+  position: relative;
+  width: min(38rem, 90vw);
+  height: auto;
+  min-height: auto;
+  padding: 3rem 2.2rem 2.8rem;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+
+/* Kembalikan .struk-img sebagai gambar hasil drawing di dalam .top */
+.history-sect .struk-img {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.8rem;
+  margin-bottom: 1.2rem;
+  z-index: auto;
+  pointer-events: auto;
+}
+
+.history-sect .struk tr,
+.history-sect .struk td,
+.history-sect .struk th {
+  font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+  line-height: 1.6;
 }
 
 .code-box {
@@ -2830,30 +2871,121 @@ body {
 
   .btn-primary {
     margin-top: 2rem;
+
+  }/* ----- write story (<= 768px) ----- */
+  .write-sect {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden; /* Potong ujung pensil & kuas yang menjorok ke bawah tanpa scrollbar */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
+  .write-title {
+    margin: 3.6rem 0 0.8rem;
+    position: relative;
+    z-index: 5;
+  }
+
+  .writing-table {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .table-img {
+    min-height: 85vh;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .writing-form {
+    top: 1.5rem;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: 1.4rem 3.2rem;
+    padding: 0 1.2rem;
+  }
+
+  .book-btn {
+    position: absolute;
+    top: 23vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+  }
+
+  .book-btn:hover {
+    transform: translate(-50%, -50%) rotate(5deg);
+  }
+
+  .book-btn.fade-out {
+    transform: translate(-50%, -50%) scale(0.7) rotate(-10deg);
+  }
+
+  /* Panel papan dibuat lebih pendek */
   .writing-base {
-    width: 80vw;
-    height: 74vh;
+    position: relative;
+    top: auto;
+    bottom: auto;
+    width: 84vw;
+    height: 45vh;
+    height: 45dvh;
+    z-index: 2;
+  }
+
+  /* Pencil & Brush jauh lebih besar dan muncul lebih tinggi sebelum terpotong ke bawah */
+  .pencil-sect,
+  .brush-sect {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
   }
 
   .pencil-sect img,
   .brush-sect img {
-    max-width: 10vw;
-    max-height: 55vh;
+    position: static;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: auto;
+    max-width: 85px;
+    height: 18svh;      /* Tinggi dikunci pas sisa ruang di bawah tombol Send */
+    max-height: 150px;
+    object-fit: contain;
+    transform: translateY(0); /* Hapus offset ke bawah agar tidak ke-cut */
+    transition: transform 0.25s ease;
   }
 
-  .pencil-sect img {
-    left: 1vw;
-  }
-  .brush-sect img {
-    right: 1vw;
-  }
-
-  .writing-input {
-    inset: 0.6rem;
+  .pencil-sect .mode-btn:hover img,
+  .brush-sect .mode-btn:hover img,
+  .pencil-sect .mode-btn[aria-pressed="true"] img,
+  .brush-sect .mode-btn[aria-pressed="true"] img {
+    transform: translateY(-0.5rem) scale(1.05);
   }
 
+  /* Sesuaikan grid minuman agar tetap muat nyaman di panel 45dvh */
+  .menu-title {
+    margin-bottom: 0.6rem;
+    font-size: 2rem;
+  }
+
+  .menu-grid {
+    gap: 0.5rem 0.9rem;
+  }
+
+  .menu-item img {
+    width: clamp(56px, 16vw, 76px);
+  }
+  
   .success-panel {
     padding: 1rem;
     gap: 1rem;
@@ -3023,7 +3155,6 @@ body {
     font-size: 1.15rem;
   }
 }
-
 /* ---------- Khusus Tablet (618px - 993px) ---------- */
 @media (min-width: 618px) and (max-width: 993px) {
   .hero-sect {
@@ -3060,12 +3191,12 @@ body {
   .history-btn {
     top: 2rem;
     right: 3rem;
-    width: 68px; /* Perbesar agar proporsional di dalam lengkungan awning tablet */
+    width: 68px;
   }
 
   .history-tip {
     left: auto;
-    right: 40;
+    right: 40px;
     top: 50%;
     transform: translateY(-50%);
     width: 96px;
@@ -3141,7 +3272,7 @@ body {
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    width: 72px; /* sesuaikan ukuran tulisan "history" agar pas di dalam lengkungan awning */
+    width: 72px;
     height: auto;
     font-size: 1.4rem;
     text-align: center;
@@ -3346,48 +3477,36 @@ body {
     margin: 0 auto;
     object-fit: contain;
   }
-  /* Write Story: HP */
 
-  .writing-form {
-    align-items: center;
-    justify-content: center;
-  }
-
-  .book-btn {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .book-btn:hover {
-    transform: translateX(-50%) rotate(5deg);
-  }
-
-  .book-btn.fade-out {
-    transform: translateX(-50%) scale(0.7) rotate(-10deg);
-  }
-
+  /* Write Story: HP (Selaras dengan <= 768px, stabil saat keyboard muncul) */
   .write-sect {
-    min-height: 100vh;
-    min-height: 100dvh;
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
     padding-top: 1rem;
   }
 
   .write-title {
-    margin: 4.2rem 0 0.8rem;
+    margin: 3.4rem 0 0.6rem;
     font-size: clamp(3rem, 11vw, 4.2rem);
+    position: relative;
+    z-index: 5;
   }
 
   .writing-table {
     width: 100%;
     flex: 1;
+    display: flex;
     align-items: flex-end;
+    overflow: hidden;
   }
 
   .table-img {
     width: 210%;
+    min-height: 85svh;
     max-width: none;
     margin: 0 auto;
     object-fit: cover;
@@ -3395,52 +3514,93 @@ body {
   }
 
   .writing-form {
-    bottom: 5vh;
-    align-items: flex-end;
+    top: 1.2rem;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: 1.4rem 2.8rem;
+    padding: 0 1.2rem;
+  }
+
+  .book-btn {
+    position: absolute;
+    top: 48svh;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+  }
+
+  .book-btn:hover {
+    transform: translate(-50%, -50%) rotate(5deg);
+  }
+
+  .book-btn.fade-out {
+    transform: translate(-50%, -50%) scale(0.7) rotate(-10deg);
   }
 
   .writing-base {
     position: relative;
-    width: 78vw;
-    height: min(64vh, 44rem);
+    top: auto;
+    bottom: auto;
+    width: 84vw;
+    height: 60svh;
     border-width: 4px;
     border-radius: 1.4rem;
+    z-index: 2;
+  }
+
+  .pencil-sect,
+  .brush-sect {
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
   }
 
   .pencil-sect img,
   .brush-sect img {
+    position: static;
     top: auto;
-    bottom: 1.5rem;
-    max-width: 10vw;
-    max-height: 36vh;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 59px;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    transform: translateY(6rem);
+    transition: transform 0.25s ease;
   }
 
-  .pencil-sect img {
-    left: 1vw;
-  }
-
-  .brush-sect img {
-    right: 1vw;
+  .pencil-sect .mode-btn:hover img,
+  .brush-sect .mode-btn:hover img,
+  .pencil-sect .mode-btn[aria-pressed="true"] img,
+  .brush-sect .mode-btn[aria-pressed="true"] img {
+    transform: translateY(2rem);
   }
 
   .writing-input {
     inset: 0.55rem;
-    padding: 0.9rem 0.9rem 2.2rem;
+    padding: 0.8rem 0.85rem 2rem;
   }
 
   .input-two {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   #mood-picker {
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .mood img {
-    width: 34px;
+    width: 32px;
   }
 
   .send-btn {
@@ -3448,13 +3608,18 @@ body {
     padding: 0.45em 1.6em;
   }
 
-  /* Grid Menu Minuman di HP biar muat rapi */
+  /* Grid Menu Minuman di HP biar muat rapi di panel 45svh */
+  .menu-title {
+    margin-bottom: 0.5rem;
+    font-size: 1.9rem;
+  }
+
   .menu-grid {
-    gap: 0.6rem 0.8rem;
+    gap: 0.5rem 0.8rem;
   }
 
   .menu-item img {
-    width: clamp(64px, 18vw, 90px);
+    width: clamp(54px, 15vw, 74px);
   }
 
   /* Toolbar Gambar (Canvas) di HP */
