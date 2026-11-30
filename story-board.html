@@ -78,6 +78,25 @@
           </div>
         </template>
 
+        <!-- Modal Baca Cerita Penuh -->
+        <div class="story-modal" id="story-modal" role="dialog" aria-modal="true" hidden>
+          <div class="story-modal-card">
+            <button type="button" class="modal-back-btn" id="modal-close" aria-label="Close story">
+              <img src="assets/back-btn.png" alt="Back" />
+            </button>
+
+            <div class="story-modal-body">
+              <p class="story-modal-text" id="modal-story-text"></p>
+              <img class="story-modal-img" id="modal-story-img" alt="Drawing story" hidden />
+            </div>
+
+            <button class="likeBtn modal-like-btn" id="modal-like-btn" type="button" aria-pressed="false">
+              <i class="heartIcon ri-heart-line"></i>
+              <span class="likeCount">0</span>
+            </button>
+          </div>
+        </div>
+
         <script src="js/data.js"></script>
         <script src="js/browse.js"></script>
       </div>

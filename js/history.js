@@ -94,3 +94,57 @@ if (searchAgain) {
     codeInput.focus();
   });
 }
+
+/* ---------- Modal Baca Cerita Penuh di History ---------- */
+const historyStrukEl = document.querySelector(".history-struk");
+const historyModalEl = document.getElementById("history-modal");
+const historyModalClose = document.getElementById("history-modal-close");
+const historyModalText = document.getElementById("history-modal-text");
+const historyModalImg = document.getElementById("history-modal-img");
+const historyModalLikes = document.getElementById("history-modal-likes");
+
+function bukaHistoryModal() {
+  if (!historyModalEl) return;
+
+  const resImg = document.getElementById("res-image");
+  const resStory = document.getElementById("res-story");
+  const resLikes = document.getElementById("res-likes");
+
+  // Cek apakah cerita berupa gambar atau teks
+  if (resImg && !resImg.hidden && resImg.src) {
+    historyModalText.hidden = true;
+    historyModalImg.src = resImg.src;
+    historyModalImg.hidden = false;
+  } else {
+    historyModalImg.hidden = true;
+    historyModalText.textContent = resStory ? resStory.textContent : "";
+    historyModalText.hidden = false;
+  }
+
+  if (historyModalLikes && resLikes) {
+    historyModalLikes.textContent = resLikes.textContent;
+  }
+
+  historyModalEl.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function tutupHistoryModal() {
+  if (!historyModalEl) return;
+  historyModalEl.hidden = true;
+  document.body.style.overflow = "";
+}
+
+historyStrukEl?.addEventListener("click", bukaHistoryModal);
+historyModalClose?.addEventListener("click", tutupHistoryModal);
+
+// Tutup saat klik area luar kotak modal atau tekan tombol Esc
+historyModalEl?.addEventListener("click", (e) => {
+  if (e.target === historyModalEl) tutupHistoryModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && historyModalEl && !historyModalEl.hidden) {
+    tutupHistoryModal();
+  }
+});

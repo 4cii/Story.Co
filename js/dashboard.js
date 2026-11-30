@@ -1,5 +1,5 @@
 const ADMIN_NAME = "Kharim";
-const OPEN_CLASS = "open";  // class yang membuka .action-menu; samakan dengan CSS-mu
+const OPEN_CLASS = "open";
 
 const VIEWS = {
   "#overview":          { statuses: [STATUS.WAITING, STATUS.ATTENTION], subtitle: "Today's view" },
@@ -7,18 +7,6 @@ const VIEWS = {
   "#published-stories": { statuses: [STATUS.PUBLISHED],                 subtitle: "Stories on the board" },
   "#delete-stories":    { statuses: [STATUS.DELETED],                   subtitle: "Deleted stories" },
 };
-<<<<<<< HEAD
-=======
-
-       // Tiap halaman: judul, subjudul, dan status cerita yang ditampilkan
-        const pages = {
-            'overview':          { title: 'Greetings, Kharim.', subtitle: "Today's view",                  show: ['waiting', 'attention'] },
-            'delete-stories':    { title: 'Delete Stories',     subtitle: 'Stories removed from the board', show: ['deleted'] },
-            'published-stories': { title: 'Published Stories',  subtitle: 'Stories live on the board',      show: ['published'] },
-            'urgent-cases':      { title: 'Urgent Cases',       subtitle: 'Stories that need attention',    show: ['attention'] }
-        };
-
->>>>>>> b55d162e4c9aabd2d682b8eacf142c07dac56b4a
 
 const LABEL = {
   waiting: "Waiting",
@@ -57,11 +45,10 @@ if (list && tpl) {
     isi("count-attention", hitung(STATUS.ATTENTION));
     isi(
       "count-published",
-      daftarCerita.filter((c) => c.status === STATUS.PUBLISHED && isToday(c.publishedAt)).length,
+      daftarCerita.filter((c) => c.status === STATUS.PUBLISHED && isToday(c.publishedAt)).length
     );
   }
 
-  // satu cerita jadi satu kartu; semua teks pengguna lewat textContent
   function buatKartu(c) {
     const el = tpl.content.firstElementChild.cloneNode(true);
     const f = (nama) => el.querySelector(`[data-f="${nama}"]`);
@@ -79,7 +66,7 @@ if (list && tpl) {
       f("mood").textContent = c.mood;
       f("mood").classList.add(`badge-mood-${mood}`);
     } else {
-      f("mood").remove();               // gambar tidak punya mood
+      f("mood").remove();
     }
 
     if (c.status === STATUS.ATTENTION) {
@@ -96,18 +83,6 @@ if (list && tpl) {
     } else {
       f("text").textContent = c.story || "";
     }
-
-
-        moodSelect.addEventListener('change', filterStories);
-        searchInput.addEventListener('input', filterStories);
-        window.addEventListener('hashchange', showPage);
-        showPage();
-
-        document.addEventListener('click', (e) => {
-    if (!e.target.closest('.story')) {
-        document.querySelectorAll('.story.open').forEach((s) => s.classList.remove('open'));
-    }
-});
 
     f("code").textContent = c.code;
     f("ago").textContent = timeAgo(c.createdAt);
@@ -131,10 +106,10 @@ if (list && tpl) {
       .filter((c) => mood === "all" || (c.mood || "").toLowerCase() === mood)
       .filter((c) => {
         if (!q) return true;
-        const teks = c.type === "text" ? String(c.story || "").toLowerCase() : "";   // gambar tidak ikut dicari
+        const teks = c.type === "text" ? String(c.story || "").toLowerCase() : "";
         return teks.includes(q) || String(c.code).toLowerCase().includes(q);
       })
-      .sort((a, b) => b.createdAt - a.createdAt);                                    // terbaru di atas
+      .sort((a, b) => b.createdAt - a.createdAt);
 
     list.replaceChildren(...tampil.map(buatKartu));
 
@@ -197,7 +172,6 @@ if (list && tpl) {
   searchInput?.addEventListener("input", render);
   window.addEventListener("hashchange", render);
 
-  // cerita baru dari tab Write langsung muncul
   window.addEventListener("storage", (e) => {
     if (e.key === KUNCI_STORAGE) {
       muatData();
@@ -208,4 +182,3 @@ if (list && tpl) {
   muatData();
   render();
 }
-

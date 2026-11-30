@@ -1,5 +1,5 @@
 const KUNCI_AUTH = "STORY_CO_ADMIN_SESSION";
-const LOGIN_PAGE = "sign-up.html";      // sesuaikan dengan nama file halaman Sign In kamu
+const LOGIN_PAGE = "sign-in.html";      // sesuaikan dengan nama file halaman Sign In kamu
 const DASHBOARD_PAGE = "dashboard.html";
 
 // Daftar akun admin yang diizinkan

@@ -11,7 +11,7 @@
    7.  Sign up page
    8.  Write story page
    9.  History page
-   10. Story board (struk)
+   10. Story board (struk & modal)
    11. Admin (dashboard)
    12. Gambar cerita (dashboard & board)
    13. Responsive
@@ -56,7 +56,8 @@
 }
 
 /* ==========================================================================
-   2. FONT*/
+   2. FONT
+   ========================================================================== */
 @font-face {
   font-family: "ZT Formom";
   src: url("../assets/ZT Formom.ttf") format("truetype");
@@ -103,7 +104,8 @@ body {
    ========================================================================== */
 
 /* ---------- Tombol .btn (dengan coretan saat hover) ---------- */
-.btn {
+.btn,
+.btn2 {
   position: relative;
   display: inline-block;
   padding: 0.45em 1.5em;
@@ -141,7 +143,7 @@ body {
 
 /* ---------- Tombol kembali (write & board) ---------- */
 .black {
-  box-shadow: 0 12px 32px rgba(74, 40, 24, 100);
+  box-shadow: 0 12px 32px rgba(74, 40, 24, 1);
 }
 
 .back-btn {
@@ -316,28 +318,9 @@ body {
   0% {
     transform: rotate(0deg);
   }
-
   100% {
     transform: rotate(360deg);
   }
-}
-
-
-/* sign up page */
-
-
-.action-menu {
-  display: none;
-}
-
-
-.story.open .action-menu {
-  display: block;
-}
-
-
-.story[hidden] {
-  display: none;
 }
 
 /* ---------- Testimoni ---------- */
@@ -392,7 +375,6 @@ body {
   padding: 0 clamp(1.6rem, 4vw, 4rem);
   overflow: hidden;
 
-  /* Efek fade-out halus di bagian atas & bawah */
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -415,7 +397,6 @@ body {
   overflow: hidden;
 }
 
-/* Offset awal kolom tengah & kanan biar terlihat staggered */
 .anonimus-col:nth-child(2) {
   padding-top: 4rem;
 }
@@ -465,53 +446,6 @@ body {
   opacity: 0.85;
 }
 
-/* dragable feat */
-.title-three {
-  margin: 10rem 0 4rem 0;
-  text-align: center;
-}
-/* --s = ukuran lingkaran, semua isi ikut ukuran ini */
-#area {
-  --s: min(92vw, 80vh, 790px);
-  position: relative;
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: #f1e7d6;
-  touch-action: none;
-}
-.item {
-  position: absolute;
-  top: 0;
-  left: 0;
-  visibility: hidden;
-  display: grid;
-  place-items: center;
-  cursor: grab;
-  user-select: none;
-  will-change: transform;
-}
-.item:active {
-  cursor: grabbing;
-}
-.pill {
-  width: calc(var(--s) * 0.38);
-  height: calc(var(--s) * 0.12);
-  border-radius: 999px;
-  font-size: calc(var(--s) * 0.058);
-  white-space: nowrap;
-}
-.face {
-  width: calc(var(--s) * 0.16);
-  height: calc(var(--s) * 0.16);
-}
-.face svg {
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* Responsif HP: tampilkan 1 kolom saja */
 @media (max-width: 768px) {
   .anonimus {
     grid-template-columns: 1fr;
@@ -524,11 +458,62 @@ body {
   }
 }
 
-/* FAQ */
+/* ---------- Dragable Feat ---------- */
+.title-three {
+  margin: 10rem 0 4rem 0;
+  text-align: center;
+}
+
+#area {
+  --s: min(92vw, 80vh, 790px);
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #f1e7d6;
+  touch-action: none;
+}
+
+.item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+}
+
+.item:active {
+  cursor: grabbing;
+}
+
+.pill {
+  width: calc(var(--s) * 0.38);
+  height: calc(var(--s) * 0.12);
+  border-radius: 999px;
+  font-size: calc(var(--s) * 0.058);
+  white-space: nowrap;
+}
+
+.face {
+  width: calc(var(--s) * 0.16);
+  height: calc(var(--s) * 0.16);
+}
+
+.face svg {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- FAQ ---------- */
 .faq {
   display: block;
   box-sizing: border-box;
-  width: 100%;       
+  width: 100%;
   max-width: 80%;
   margin: 0 auto;
   padding: 2rem 1rem;
@@ -553,7 +538,7 @@ body {
   gap: 16px;
   font-size: 2rem;
   cursor: pointer;
-  list-style: none; 
+  list-style: none;
 }
 
 .faq-item summary::-webkit-details-marker {
@@ -581,7 +566,6 @@ body {
   stroke-linejoin: round;
 }
 
-/* panah berputar saat dibuka */
 .faq-item[open] .faq-icon {
   transform: rotate(180deg);
 }
@@ -617,7 +601,7 @@ body {
   }
 }
 
-/* footer */
+/* ---------- Footer ---------- */
 .footer {
   display: flex;
   justify-content: center;
@@ -632,7 +616,7 @@ body {
 
 .footer-link-wrap {
   position: absolute;
-  bottom: 2rem; /* Jarak dari tepi paling bawah, ubah ke 0 jika ingin nempel mentok */
+  bottom: 2rem;
   left: 0;
   right: 0;
   display: flex;
@@ -648,28 +632,71 @@ body {
 
 .btn-footer-warp {
   position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 72rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: clamp(3.5rem, 7vw, 7.5rem);
   padding: 0 clamp(1.6rem, 4vw, 4rem);
+  z-index: 5;
 }
 
-/* BENERIN AH */
+.tagline {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(3.8rem, 9.5vw, 10rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-align: left;
+  -webkit-text-stroke: 5px var(--cream, #f9f0df);
+  paint-order: stroke fill;
+}
+
 .btn-footer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(22rem, 34vw, 34rem);
+  height: clamp(5rem, 6.5vw, 6.4rem);
+  font-family: "ZT Formom", "Times New Roman", serif;
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
   text-align: center;
-  height: 7rem;
-  width: 30rem;
-  box-shadow: 0 12px 32px rgba(74, 40, 24, 0.5);
-  bottom: -12rem; 
-  /* PAKE X Y AJA NNTI */
+  text-decoration: none;
+  color: var(--cream, #f9f0df);
+  background: linear-gradient(90deg, #623b36 0%, #2b1b14 100%);
+  border: 2px solid #623b36;
+  border-radius: 1.1rem;
+  box-shadow: 0 12px 28px rgba(43, 27, 20, 0.45);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
 }
 
+.btn-footer:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 600px) {
+  .btn-footer-warp {
+    top: 18%;
+    gap: 2.5rem;
+  }
+
+  .tagline {
+    -webkit-text-stroke: 2px var(--cream, #f9f0df);
+  }
+}
 
 /* ==========================================================================
    7. SIGN UP PAGE
    ========================================================================== */
-
-/* ---------- Layout halaman (dua kolom) ---------- */
 
 .page {
   overflow-y: hidden;
@@ -681,7 +708,6 @@ body {
   height: 100vh;
 }
 
-/* ---------- Kolom gambar ---------- */
 .visual {
   position: relative;
   overflow: hidden;
@@ -698,15 +724,14 @@ body {
   object-fit: contain;
 }
 
-/* kanopi versi mobile (tersembunyi di desktop) */
 .awning-mobile {
   display: none;
 }
 
-/* ---------- Kolom form ---------- */
 .panel {
   display: flex;
   overflow: hidden;
+  justify-content: safe c;
   overflow-y: auto;
   padding: clamp(16px, 3vh, 40px) clamp(24px, 4vw, 56px);
   margin-right: 5rem;
@@ -716,7 +741,7 @@ body {
   width: 100%;
   max-width: 520px;
   margin: auto;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .title {
@@ -729,7 +754,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* ---------- Input ---------- */
 .field {
   margin-bottom: clamp(8px, 1.6vh, 14px);
 }
@@ -746,13 +770,12 @@ body {
   width: 100%;
   height: clamp(50px, 8.9vh, 70px);
   padding: 0 18px;
-  font: inherit;
   font-size: clamp(14px, 2vh, 16px);
   color: var(--darkchoco);
   background: var(--field-bg);
   border: 2px solid var(--field-border);
   border-radius: 8px;
-  font-family: "SF Pro Display";
+  font-family: "SF Pro Display", sans-serif;
 }
 
 .field input::placeholder {
@@ -764,15 +787,10 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- Tombol utama & tautan ganti halaman ---------- */
 .btn-primary {
   margin-top: clamp(14px, 3vh, 28px);
   width: 100%;
 }
-
-/* end sign up page */
-
-/* write story page */
 
 .auth-switch {
   margin-top: clamp(10px, 2vh, 16px);
@@ -814,9 +832,6 @@ body {
 /* ==========================================================================
    8. WRITE STORY PAGE
    ========================================================================== */
-
-/* ---------- Layout halaman & meja ---------- */
-
 .write-sect {
   position: relative;
   overflow: hidden;
@@ -845,7 +860,6 @@ body {
     opacity: 0;
     transform: translateY(30px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -878,7 +892,6 @@ body {
   justify-content: center;
 }
 
-/* ---------- Buku menu (pembuka) ---------- */
 .book-btn {
   flex: none;
   width: clamp(180px, 25vw, 420px);
@@ -919,7 +932,6 @@ body {
     visibility 0s 1s;
 }
 
-/* ---------- Kartu: tersembunyi sampai buku diklik ---------- */
 .writing-base {
   display: flex;
   justify-content: center;
@@ -952,7 +964,6 @@ body {
     visibility 0s;
 }
 
-/* pensil & brush muncul setelah buku terbuka */
 .pencil-sect,
 .brush-sect {
   transition: opacity 0.5s ease 0.5s;
@@ -976,7 +987,6 @@ body {
   }
 }
 
-/* area dalam kartu (krem) */
 .writing-input {
   position: absolute;
   inset: 0.9rem;
@@ -988,7 +998,6 @@ body {
   border-radius: 1rem;
 }
 
-/* ---------- Form tulis ---------- */
 .story-form {
   display: flex;
   flex-direction: column;
@@ -1046,7 +1055,6 @@ body {
   color: #a63a2c;
 }
 
-/* ---------- Mood picker ---------- */
 .input-two {
   display: flex;
   align-items: center;
@@ -1106,7 +1114,6 @@ body {
   outline-offset: 4px;
 }
 
-/* ---------- Tombol Send / Order (menimpa bingkai bawah) ---------- */
 .send-btn {
   position: absolute;
   z-index: 2;
@@ -1117,7 +1124,6 @@ body {
   cursor: pointer;
 }
 
-/* ---------- Pensil & brush (pengganti mode) ---------- */
 .pencil-sect img,
 .brush-sect img {
   position: absolute;
@@ -1169,7 +1175,6 @@ body {
   border-radius: 0.5rem;
 }
 
-/* ---------- Mode gambar ---------- */
 .story-form.is-drawing .input-two {
   display: none;
 }
@@ -1200,7 +1205,6 @@ body {
   border-radius: 0.75rem;
 }
 
-/* bar di bawah canvas: undo | warna | redo */
 .draw-bar {
   display: flex;
   flex: none;
@@ -1278,7 +1282,6 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- Choose the menu ---------- */
 .menu-form {
   display: flex;
   flex-direction: column;
@@ -1347,7 +1350,6 @@ body {
   opacity: 0.55;
 }
 
-/* ---------- Success order ---------- */
 .success-panel {
   display: flex;
   flex-direction: column;
@@ -1403,8 +1405,6 @@ body {
 /* ==========================================================================
    9. HISTORY PAGE
    ========================================================================== */
-
-/* ---------- Layout & kotak input kode ---------- */
 .history-sect {
   min-height: 100vh;
   display: flex;
@@ -1508,68 +1508,164 @@ body {
   transform: translateY(-1px);
 }
 
-/* ---------- Hasil struk history ---------- */
+/* ---------- Hasil History & Banner Status ---------- */
 .history-result {
   width: 100%;
-  max-width: 38rem;
+  max-width: 44rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.6rem;
+  gap: 2.2rem;
 }
 
 .status-banner {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  padding: 1rem 1.6rem;
+  padding: 1.2rem 2rem;
   border-radius: 1rem;
   text-align: center;
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+  background-color: var(--muted-bg, #f1e7d8);
+  border: 1.5px solid var(--field-border, #e2d5c4);
+  color: var(--darkchoco, #2f0e0d);
 }
 
-.status-banner.is-waiting {
-  background: var(--gold, #e2b95f);
-  color: #5c4814;
+.status-banner.waiting,
+.status-banner.status-waiting {
+  background-color: #f7ebd2;
+  border-color: var(--gold, #e2b95f);
+  color: #6b4b12;
 }
 
-.status-banner.is-published {
-  background: var(--matcha, #88ab66);
-  color: #263814;
+.status-banner.published,
+.status-banner.status-published {
+  background-color: #e4f0d8;
+  border-color: var(--matcha, #8db56a);
+  color: #2f4d19;
 }
 
-.status-banner.is-attention {
-  background: var(--pink, #e8b4ae);
-  color: #7a2e28;
+.status-banner.attention,
+.status-banner.status-attention {
+  background-color: #f6dfdc;
+  border-color: var(--red, #a8554a);
+  color: var(--pink-text, #7a2e28);
 }
 
-.status-banner.is-deleted {
-  background: #d7cdbe;
-  color: #4f4638;
+.status-banner.deleted,
+.status-banner.status-deleted {
+  background-color: #ebe4dc;
+  border-color: #bfb2a3;
+  color: #6e6256;
 }
 
-.history-struk {
-  position: static !important;
+.history-struk.struk {
+  position: relative !important;
+  inset: auto !important;
+  translate: none !important;
   transform: none !important;
+  margin: 0 auto !important;
+  width: min(88vw, 24rem) !important;
+  max-width: 24rem !important;
+  height: auto !important;
+  min-height: 36rem;
+  aspect-ratio: auto !important;
+  padding: 2.6rem 2rem !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 2;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.history-struk.struk:hover {
+  transform: translateY(-4px) !important;
+}
+
+.history-struk .top h4 {
+  font-size: 1.8rem;
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+
+.history-struk .top span {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.history-struk .struk-img {
   width: 100%;
-  margin: 0 auto;
+  max-height: 14rem;
+  object-fit: contain;
+  margin-top: 0.6rem;
+}
+
+.history-struk table {
+  width: 100%;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.history-struk td.right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.history-struk .line {
+  margin-block: 0.8rem;
 }
 
 .history-likes {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0;
-  font-size: 1.3rem;
-  color: #b34d45;
+  gap: 0.4rem;
+  font-size: 1.35rem;
+}
+
+.history-likes i {
+  color: #b83a2d;
+}
+
+.history-struk .barcode {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.history-struk .barcode img {
+  width: 75%;
+  max-width: 15rem;
+  margin: 0 auto 0.3rem;
+  display: block;
+}
+
+.history-struk .barcode p {
+  font-size: 0.85rem;
+  margin: 0;
 }
 
 .history-actions {
-  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.history-actions .enter-btn {
+  width: auto;
+  min-width: 20rem;
+  padding: 0 2.4rem;
+  height: 4.6rem;
+  font-size: 1.8rem;
 }
 
 .board-link {
@@ -1580,10 +1676,8 @@ body {
 }
 
 /* ==========================================================================
-   10. STORY BOARD (STRUK)
+   10. STORY BOARD (STRUK & MODAL)
    ========================================================================== */
-
-/* ---------- Layout board ---------- */
 .story-board {
   position: relative;
   display: grid;
@@ -1610,7 +1704,120 @@ body {
   max-width: 100%;
   display: block;
 }
-/* ---------- Struk (kertas) ---------- */
+
+/* ---------- Modal Baca Cerita Penuh (Board & History) ---------- */
+.wadah-struk .struk {
+  cursor: pointer;
+}
+
+.story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.6rem, 4vw, 3.2rem);
+  background: rgba(43, 27, 20, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.story-modal[hidden] {
+  display: none;
+}
+
+.story-modal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 78rem;
+  min-height: clamp(34rem, 56vh, 48rem);
+  max-height: 85vh;
+  padding: clamp(2rem, 3.5vw, 3.2rem);
+  background-color: var(--bg-color, #f6eedf);
+  border: 6px solid #4a2824;
+  border-radius: 1.4rem;
+  box-shadow: 0 20px 50px rgba(43, 27, 20, 0.45);
+  color: var(--ink, #2b1b14);
+}
+
+.modal-back-btn {
+  align-self: flex-start;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.modal-back-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-back-btn:hover {
+  transform: scale(1.06);
+}
+
+.story-modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 1.6rem clamp(1rem, 4vw, 4rem);
+  text-align: center;
+}
+
+.story-modal-text {
+  margin: 0;
+  max-width: 48ch;
+  font-family: "ZT Formom", "Times New Roman", serif;
+  font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+  line-height: 1.4;
+  color: var(--ink, #2b1b14);
+  overflow-wrap: anywhere;
+}
+
+.story-modal-img {
+  max-width: 100%;
+  max-height: 45vh;
+  object-fit: contain;
+  border-radius: 0.8rem;
+}
+
+.modal-like-btn {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0.6rem;
+  border: none;
+  background: transparent;
+  font-family: "ZT Formom", "Times New Roman", serif;
+  font-size: clamp(2.2rem, 3vw, 2.8rem);
+  color: var(--ink, #2b1b14);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.modal-like-btn:hover {
+  transform: scale(1.08);
+}
+
+.modal-like-btn .ri-heart-fill {
+  color: #b83a2d;
+}
+
+/* ---------- Grid & Kertas Struk ---------- */
 .wadah-struk {
   position: absolute;
   inset: 12% 14% 43% 14%;
@@ -1631,7 +1838,6 @@ body {
   transform: rotate(var(--rot, 0deg));
 }
 
-/* TABLET (<= 1024px): 4 kartu (2 kolom x 2 baris) */
 @media (max-width: 1024px) {
   .wadah-struk {
     grid-template-columns: repeat(2, 1fr);
@@ -1639,11 +1845,10 @@ body {
   }
 
   .wadah-struk .struk {
-    --w: 36cqw; /* kartu otomatis membesar mengisi 2 kolom */
+    --w: 36cqw;
   }
 }
 
-/* HP (<= 600px): 2 kartu (2 kolom x 1 baris) */
 @media (max-width: 600px) {
   .wadah-struk {
     inset: 15% 12% 45% 12%;
@@ -1652,16 +1857,15 @@ body {
   }
 
   .wadah-struk .struk {
-    --w: 42cqw; /* kartu lebih besar & terbaca jelas di layar kecil */
+    --w: 42cqw;
   }
 }
 
 .wadah-struk .struk:hover {
   z-index: 2;
-  transform: translateY(-5px);          /* meluruskan diri dan naik sedikit */
+  transform: translateY(-5px);
 }
 
-/* isi kartu ikut mengecil dan membesar bersama kartu */
 .wadah-struk .top {
   max-width: 100%;
 }
@@ -1674,7 +1878,7 @@ body {
 .wadah-struk .top span {
   font-size: calc(var(--w) * 0.041);
   line-height: 1.3;
-  overflow-wrap: anywhere;              /* teks tanpa spasi tidak meluber keluar kartu */
+  overflow-wrap: anywhere;
 }
 
 .wadah-struk .struk tr {
@@ -1708,9 +1912,8 @@ body {
 
 .struk {
   position: absolute;
-  background-image: url("/assets/paper.svg"); 
-  width: 22%;                    /* dihitung dari lebar board */
-  translate: -50% -50%;          /* left/top = titik tengah kartu */
+  background-image: url("/assets/paper.svg");
+  translate: -50% -50%;
   transform: rotate(var(--rot, 0deg));
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -1755,7 +1958,6 @@ body {
   filter: drop-shadow(0.4rem 0.4rem 0.2rem rgba(0, 0, 0, 0.45));
 }
 
-/* ---------- Isi struk ---------- */
 .line {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
@@ -1823,7 +2025,6 @@ body {
   font-weight: 600;
 }
 
-/* ---------- Responsive: story board ---------- */
 @media (max-width: 1200px) {
   .top h4 {
     font-size: 1.6rem;
@@ -1852,145 +2053,9 @@ body {
   }
 }
 
-@media (max-width: 768px) {
-  .board-wrap {
-    width: 100%;
-  }
-
-  .board {
-    width: 100%;
-    object-fit: fill;
-  }
-
-  .story-board h1 {
-    font-size: 4.3rem;
-  }
-
-  .struk {
-    padding: 2rem 1.4rem;
-    width: 25%;
-  }
-
-  .top h4 {
-    margin-bottom: 0.5rem;
-  }
-
-  .top span {
-    display: block;
-    line-height: 1.3;
-  }
-
-  .struk tr {
-    font-size: 0.4rem;
-  }
-
-  .line {
-    margin-top: 0.3rem;
-    margin-bottom: 0.3rem;
-  }
-
-  .struk button {
-    font-size: 0.6rem;
-  }
-
-  .likeCount {
-    font-size: 0.5rem;
-  }
-
-  .barcode img {
-    width: 45%;
-  }
-
-  .barcode p {
-    font-size: 0.4rem;
-  }
-
-  .struk-1 {
-    top: 70%;
-    transform: rotate(8deg);
-  }
-
-  .struk-2 {
-    top: 65%;
-    left: 40%;
-    transform: rotate(-12deg);
-  }
-
-  .struk-3 {
-    top: 68%;
-    transform: rotate(7deg);
-  }
-
-  .struk-4 {
-    display: none;
-  }
-}
-
-@media (max-width: 360px) {
-  .story-board h1 {
-    font-size: 2rem;
-  }
-
-  .struk {
-    padding: 2rem 0.7rem;
-  }
-
-  .top h4 {
-    font-size: 0.5rem;
-    margin-bottom: 0.3rem;
-  }
-
-  .top span {
-    font-size: 0.3rem;
-    line-height: 1.1;
-  }
-
-  .struk tr {
-    font-size: 0.2rem;
-  }
-
-  .line {
-    margin-bottom: 0.1rem;
-    margin-top: 0.1rem;
-    transform: scaleY(0.5);
-  }
-
-  .struk button {
-    font-size: 0.3rem;
-  }
-
-  .likeCount {
-    font-size: 0.2rem;
-  }
-
-  .barcode {
-    margin-top: 0.3rem;
-  }
-
-  .barcode img {
-    width: 39%;
-  }
-
-  .barcode p {
-    font-size: 0.2rem;
-  }
-
-  .struk-1 {
-    top: 65%;
-  }
-  .struk-2 {
-    top: 63%;
-  }
-  .struk-3 {
-    top: 65%;
-  }
-}
-
 /* ==========================================================================
    11. ADMIN (DASHBOARD)
    ========================================================================== */
-
-/* ---------- Layout & variabel admin ---------- */
 .admin {
   --font-display: "ZT Formom", "Times New Roman", serif;
   --font-body:
@@ -2003,7 +2068,20 @@ body {
   min-height: 100vh;
 }
 
-/* ---------- Sidebar ---------- */
+.story-row {
+  min-width: 0;
+}
+
+.story-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.story-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .sidebar {
   position: sticky;
   top: 0;
@@ -2081,7 +2159,6 @@ body {
   cursor: pointer;
 }
 
-/* ---------- Konten utama & sapaan ---------- */
 .main {
   min-width: 0;
   padding: 2.4rem 2.8rem 4rem;
@@ -2104,7 +2181,6 @@ body {
   font-size: 2.4rem;
 }
 
-/* ---------- Kartu statistik ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2152,7 +2228,6 @@ body {
   border-color: var(--darkchoco);
 }
 
-/* ---------- Toolbar (pencarian & filter mood) ---------- */
 .toolbar {
   display: flex;
   gap: 1.2rem;
@@ -2210,7 +2285,6 @@ body {
   border-color: #a39d90;
 }
 
-/* ---------- Daftar cerita ---------- */
 .list {
   display: flex;
   flex-direction: column;
@@ -2223,6 +2297,10 @@ body {
   border: 2px solid #d7cdbe;
   border-radius: 1.4rem;
   font-family: var(--font-body);
+}
+
+.story[hidden] {
+  display: none;
 }
 
 .story-row {
@@ -2242,7 +2320,6 @@ body {
   margin-bottom: 0.8rem;
 }
 
-/* ---------- Badge status & mood ---------- */
 .badge {
   display: inline-block;
   padding: 0.2rem 1rem;
@@ -2299,7 +2376,6 @@ body {
   color: #0f4350;
 }
 
-/* ---------- Isi cerita ---------- */
 .story-text {
   font-size: 1.3rem;
   line-height: 1.45;
@@ -2320,7 +2396,7 @@ body {
 
 .story-attention .story-text {
   margin-top: 1rem;
-  font-family: "SF Pro Display";
+  font-family: "SF Pro Display", sans-serif;
   font-weight: 100;
 }
 
@@ -2334,7 +2410,6 @@ body {
   border-radius: 1rem;
 }
 
-/* ---------- Tombol & menu Action ---------- */
 .action-btn {
   flex-shrink: 0;
   display: inline-flex;
@@ -2379,6 +2454,10 @@ body {
   padding: 1.2rem;
   background: var(--panel, #e8dfc8);
   border-radius: 1.6rem 0 1.6rem 1.6rem;
+}
+
+.story.open .action-menu {
+  display: flex;
 }
 
 .action-menu h3 {
@@ -2458,7 +2537,26 @@ body {
    13. RESPONSIVE
    ========================================================================== */
 
-/* ---------- <= 993px (tablet) ---------- */
+/* ---------- Laptop (769px - 1200px) ---------- */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .testimoni {
+    margin: 3rem 2.5rem 2rem;
+  }
+
+  .footer img {
+    width: 100%;
+  }
+
+  .panel {
+    margin-right: 3rem;
+  }
+
+  .title {
+    font-size: clamp(4.5rem, 11vh, 7rem);
+  }
+}
+
+/* ---------- <= 993px (Tablet) ---------- */
 @media (max-width: 993px) {
   html {
     font-size: 15px;
@@ -2489,22 +2587,77 @@ body {
   .panel {
     padding: clamp(16px, 3vh, 40px) 2rem;
   }
+  /* Write Story: Tablet */
+  .writing-form {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .book-btn {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .book-btn:hover {
+    transform: translateX(-50%) rotate(5deg);
+  }
+
+  .book-btn.fade-out {
+    transform: translateX(-50%) scale(0.7) rotate(-10deg);
+  }
+  .write-sect {
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+  }
+
+  .write-title {
+    margin: 3.5rem 0 1rem;
+    font-size: clamp(3.6rem, 7vw, 5.2rem);
+  }
+
+  .writing-table {
+    width: 100%;
+    flex: 1;
+    align-items: flex-end;
+  }
+
+  .table-img {
+    width: 145%;
+    max-width: none;
+    margin: 0 auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .writing-form {
+    bottom: 6vh;
+    align-items: flex-end;
+  }
 
   .writing-base {
-    width: 68vw;
-    height: 76vh;
+    position: relative; /* Ubah dari absolute agar ikut tinggi kontainer & tidak kepotong meja */
+    width: 66vw;
+    height: min(62vh, 54rem);
   }
 
   .pencil-sect img,
   .brush-sect img {
-    max-width: 13vw;
+    top: auto;
+    bottom: 2rem;
+    max-width: 12vw;
+    max-height: 44vh;
   }
 
   .pencil-sect img {
-    left: 3vw;
+    left: 2.5vw;
   }
+
   .brush-sect img {
-    right: 3vw;
+    right: 2.5vw;
   }
 
   .story-board h1 {
@@ -2573,7 +2726,7 @@ body {
   }
 }
 
-/* ---------- <= 768px (tablet kecil) ---------- */
+/* ---------- <= 768px (Tablet Kecil) ---------- */
 @media (max-width: 768px) {
   html {
     font-size: 14px;
@@ -2593,6 +2746,70 @@ body {
     width: 55%;
     height: auto;
     margin: 1rem 0 3rem;
+  }
+
+  .testimoni {
+    flex-direction: column;
+    margin: 3rem 1.5rem 2rem;
+    gap: 1.2rem;
+  }
+
+  .card-test {
+    width: 100%;
+  }
+
+  .title-two {
+    margin: 3.5rem 0 2rem;
+  }
+
+  .title-three {
+    margin: 5rem 0 2.5rem;
+  }
+
+  .title-four {
+    margin: 4rem 0 3rem;
+  }
+
+  #area {
+    margin-inline: auto;
+  }
+
+  .faq {
+    max-width: 92%;
+    padding: 1.5rem 0.5rem;
+  }
+
+  .faq-item {
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .faq-item summary {
+    font-size: 1.5rem;
+    gap: 12px;
+  }
+
+  .faq-answer {
+    font-size: 1.05rem;
+    padding: 12px 16px;
+  }
+
+  .footer img {
+    width: 100%;
+  }
+
+  .footer-link-wrap {
+    padding: 0 1.2rem;
+    bottom: 1rem;
+  }
+
+  .footer-link {
+    font-size: 1.2rem;
+  }
+
+  .btn-footer {
+    width: min(30rem, 86vw);
+    height: 5.5rem;
   }
 
   .page {
@@ -2637,34 +2854,113 @@ body {
     inset: 0.6rem;
   }
 
+  .success-panel {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .code-chip {
+    padding: 0.9rem 1.6rem;
+  }
+
+  .history-sect {
+    padding: 2.5rem 1.2rem;
+  }
+
+  .code-title {
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    margin-bottom: 2rem;
+  }
+
+  .code-input {
+    height: 5.8rem;
+    font-size: 2rem;
+    padding: 0 1rem;
+  }
+
+  .code-input::placeholder {
+    font-size: 1.2rem;
+  }
+
+  .enter-btn {
+    height: 4.2rem;
+    font-size: 1.5rem;
+  }
+
+  .board-link {
+    font-size: 1.4rem;
+  }
+
+  .board-wrap {
+    width: 100%;
+  }
+
+  .board {
+    width: 100%;
+    object-fit: fill;
+  }
+
   .story-board h1 {
-    font-size: 3.6rem;
+    font-size: 4.3rem;
   }
 
   .struk {
-    width: 30%;
-    padding: 1.6rem 1.2rem;
+    padding: 2rem 1.4rem;
+    width: 25%;
   }
 
-  .struk-1 {
-    top: 80%;
-    left: 8%;
+  .top h4 {
+    margin-bottom: 0.5rem;
   }
-  .struk-2 {
-    top: 105%;
-    left: 26%;
-  }
-  .struk-3 {
-    top: 65%;
-    right: 8%;
-  }
-  .struk-4 {
-    top: 90%;
-    right: 20%;
+
+  .top span {
+    display: block;
+    line-height: 1.3;
   }
 
   .struk tr {
-    font-size: 0.65rem;
+    font-size: 0.4rem;
+  }
+
+  .line {
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .struk button {
+    font-size: 0.6rem;
+  }
+
+  .likeCount {
+    font-size: 0.5rem;
+  }
+
+  .barcode img {
+    width: 45%;
+  }
+
+  .barcode p {
+    font-size: 0.4rem;
+  }
+
+  .struk-1 {
+    top: 70%;
+    transform: rotate(8deg);
+  }
+
+  .struk-2 {
+    top: 65%;
+    left: 40%;
+    transform: rotate(-12deg);
+  }
+
+  .struk-3 {
+    top: 68%;
+    transform: rotate(7deg);
+  }
+
+  .struk-4 {
+    display: none;
   }
 
   .admin {
@@ -2728,30 +3024,164 @@ body {
   }
 }
 
+/* ---------- Khusus Tablet (618px - 993px) ---------- */
+@media (min-width: 618px) and (max-width: 993px) {
+  .hero-sect {
+    min-height: 76svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(5rem, 12vh, 8rem) 2rem clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero-title {
+    font-size: clamp(64px, 11vw, 96px);
+  }
+
+  .btn-nav {
+    margin-top: clamp(2.8rem, 5vh, 4rem);
+    gap: 1.8rem;
+  }
+
+  .coffe-img {
+    width: 62%;
+    height: auto;
+    margin-top: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .history-btn {
+    top: 2rem;
+    right: 3rem;
+    width: 68px; /* Perbesar agar proporsional di dalam lengkungan awning tablet */
+  }
+
+  .history-tip {
+    left: auto;
+    right: 40;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 96px;
+    height: auto;
+  }
+
+  .history-tip svg,
+  .history-tip img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+/* ---------- Hanya Tablet (618px - 768px) ---------- */
+@media (min-width: 618px) and (max-width: 768px) {
+  .panel {
+    margin-right: 1rem;
+  }
+
+  .title {
+    font-size: clamp(3.5rem, 9vw, 5.5rem);
+  }
+
+  .admin {
+    grid-template-columns: 16rem 1fr;
+  }
+
+  .card {
+    padding: 1rem 0.6rem;
+  }
+
+  .card p {
+    font-size: 1.1rem;
+  }
+
+  .card strong {
+    font-size: 3.6rem;
+  }
+
+  .toolbar select {
+    width: 11rem;
+  }
+
+  .action-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 1.3rem;
+  }
+}
+
 /* ---------- <= 617px (HP) ---------- */
 @media (max-width: 617px) {
   html {
     font-size: 12px;
   }
 
+  /* Home: Awning & History Button */
   .awning {
-    height: 4.5rem;
+    width: 100%;
+    height: clamp(6.5rem, 15vh, 8.5rem);
+    object-fit: cover;
+    object-position: center bottom;
   }
 
   .history-btn {
-    top: 0.6rem;
-    right: 1rem;
-    width: 40px;
+    top: 1.8rem;
+    right: 2.2rem;
+    width: 54px;
+  }
+
+  .history-tip {
+    left: auto;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 72px; /* sesuaikan ukuran tulisan "history" agar pas di dalam lengkungan awning */
+    height: auto;
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .history-tip svg,
+  .history-tip img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Home: Hero & Judul di Tengah, Kopi Setengah di Bawah */
+  .hero-sect {
+    min-height: 76svh;
+    display: flex;
+    flex-direction: column;
   }
 
   .hero {
-    padding: 2rem 1rem 3rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(5rem, 16vh, 9rem) 1rem clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 14vw, 68px);
+  }
+
+  .line-a {
+    white-space: nowrap;
   }
 
   .btn-nav {
     flex-direction: column;
-    gap: 2.4rem;
-    margin-top: 2.5rem;
+    gap: 1.8rem;
+    margin-top: clamp(2.5rem, 5vh, 4rem);
   }
 
   .btn {
@@ -2764,10 +3194,69 @@ body {
   }
 
   .coffe-img {
-    width: 75%;
-    margin: 0.5rem 0 2rem;
+    width: 72%;
+    height: auto;
+    margin-top: 1.5rem;
+    margin-bottom: 3rem;
   }
 
+  .testimoni {
+    margin: 2.5rem 1rem 1.5rem;
+  }
+
+  .title-two {
+    margin: 2.5rem 0 1.5rem;
+  }
+
+  .title-three {
+    margin: 3.5rem 0 2rem;
+  }
+
+  .title-four {
+    margin: 3rem 0 2rem;
+  }
+
+  /* Home: FAQ */
+  .faq {
+    max-width: 94%;
+    padding: 1rem 0;
+  }
+
+  .faq-item {
+    padding: 14px 16px;
+  }
+
+  .faq-item summary {
+    font-size: 1.4rem;
+    gap: 10px;
+  }
+
+  .faq-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .faq-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .faq-answer {
+    font-size: 1.05rem;
+    margin-top: 14px;
+    padding: 12px 14px;
+  }
+
+  /* Home: Footer */
+  .footer-link-wrap {
+    padding: 0 0.8rem;
+  }
+
+  .btn-footer {
+    height: 5rem;
+  }
+
+  /* Sign Up / Sign In HP */
   .page {
     display: flex;
     flex-direction: column;
@@ -2857,76 +3346,157 @@ body {
     margin: 0 auto;
     object-fit: contain;
   }
+  /* Write Story: HP */
+
+  .writing-form {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .book-btn {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .book-btn:hover {
+    transform: translateX(-50%) rotate(5deg);
+  }
+
+  .book-btn.fade-out {
+    transform: translateX(-50%) scale(0.7) rotate(-10deg);
+  }
+
+  .write-sect {
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: space-between;
+    padding-top: 1rem;
+  }
+
+  .write-title {
+    margin: 4.2rem 0 0.8rem;
+    font-size: clamp(3rem, 11vw, 4.2rem);
+  }
+
+  .writing-table {
+    width: 100%;
+    flex: 1;
+    align-items: flex-end;
+  }
+
+  .table-img {
+    width: 210%;
+    max-width: none;
+    margin: 0 auto;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .writing-form {
+    bottom: 5vh;
+    align-items: flex-end;
+  }
 
   .writing-base {
-    width: 94vw;
-    height: 76vh;
+    position: relative;
+    width: 78vw;
+    height: min(64vh, 44rem);
     border-width: 4px;
     border-radius: 1.4rem;
   }
 
-  .table-img {
-    width: 170%;
-  }
-
-  .writing-form {
-    bottom: 12vh;
-  }
-
   .pencil-sect img,
   .brush-sect img {
-    max-width: 8vw;
-    max-height: 40vh;
+    top: auto;
+    bottom: 1.5rem;
+    max-width: 10vw;
+    max-height: 36vh;
   }
 
   .pencil-sect img {
-    left: 0;
+    left: 1vw;
   }
+
   .brush-sect img {
-    right: 0;
+    right: 1vw;
   }
 
   .writing-input {
-    inset: 0.5rem;
-    padding: 0.9rem;
-    padding-bottom: 1.8rem;
+    inset: 0.55rem;
+    padding: 0.9rem 0.9rem 2.2rem;
   }
 
   .input-two {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
 
   #mood-picker {
     flex-wrap: wrap;
+    gap: 0.5rem;
   }
 
   .mood img {
-    width: 38px;
+    width: 34px;
   }
 
+  .send-btn {
+    font-size: 1.45rem;
+    padding: 0.45em 1.6em;
+  }
+
+  /* Grid Menu Minuman di HP biar muat rapi */
+  .menu-grid {
+    gap: 0.6rem 0.8rem;
+  }
+
+  .menu-item img {
+    width: clamp(64px, 18vw, 90px);
+  }
+
+  /* Toolbar Gambar (Canvas) di HP */
   .draw-bar {
     flex-wrap: wrap;
     justify-content: center;
-  }
-
-  .draw-tools {
-    padding: 0.6rem;
     gap: 0.4rem;
   }
 
+  .draw-tools {
+    padding: 0.45rem;
+    gap: 0.35rem;
+  }
+
   .swatch {
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.1rem;
+    height: 2.1rem;
   }
 
   .tool-btn {
-    width: 2.4rem;
-    height: 2.4rem;
-    font-size: 1.1rem;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1rem;
   }
 
+  /* History HP */
+  .history-sect {
+    padding: 5.5rem 1.2rem 3rem;
+  }
+
+  .code-input {
+    height: 5.4rem;
+    font-size: 1.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  .enter-btn {
+    height: 4rem;
+    font-size: 1.5rem;
+  }
+
+  /* Story Board HP */
   .story-board {
     padding: 30px 8px;
   }
@@ -2974,19 +3544,25 @@ body {
     font-size: 0.75rem;
   }
 
+  /* Admin Dashboard HP */
   .admin {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
 
   .sidebar {
     position: static;
+    width: 100%;
+    max-width: 100vw;
     height: auto;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.8rem;
-    padding: 1rem;
+    padding: 1rem 1.2rem;
   }
 
   .logo {
@@ -2994,29 +3570,33 @@ body {
   }
 
   .logo img {
-    width: 9rem;
+    width: 10rem;
   }
 
   .logout {
     width: auto;
     margin-top: 0;
-    padding: 0.6rem 1.2rem;
+    padding: 0.5rem 0.9rem;
     font-size: 1.2rem;
   }
 
   .menu {
     order: 3;
     flex: 1 0 100%;
+    width: 100%;
+    max-width: 100%;
     flex-direction: row;
     gap: 0.4rem;
-    margin-top: 0;
+    margin-top: 0.2rem;
+    padding-bottom: 0.4rem;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .menu a {
     flex: none;
     padding: 0.6rem 1rem;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     white-space: nowrap;
   }
 
@@ -3026,9 +3606,11 @@ body {
   }
 
   .main {
+    width: 100%;
+    max-width: 100%;
     height: auto;
     overflow: visible;
-    padding: 1.4rem 1rem 3rem;
+    padding: 1.4rem 1.2rem 3rem;
   }
 
   .greeting {
@@ -3041,36 +3623,43 @@ body {
   }
 
   .stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.8rem;
+    width: 100%;
   }
 
   .card {
+    width: 100%;
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
-    padding: 0.8rem 1.4rem;
+    padding: 0.9rem 1.4rem;
   }
 
   .card strong {
-    font-size: 3.4rem;
+    font-size: 3.2rem;
   }
 
   .toolbar {
     flex-direction: column;
     gap: 0.8rem;
+    width: 100%;
   }
 
+  .search,
   .search input,
   .toolbar select {
+    width: 100%;
     height: 3.6rem;
   }
 
-  .toolbar select {
+  .list,
+  .story {
     width: 100%;
   }
 
   .story {
-    padding: 1rem;
+    padding: 1.1rem;
   }
 
   .story-row,
@@ -3096,235 +3685,5 @@ body {
   .option {
     padding: 0.7rem 1rem;
     gap: 0.8rem;
-  }
-}
-
-/* ---------- <= 356px (HP kecil) ---------- */
-@media (max-width: 356px) {
-  html {
-    font-size: 11px;
-  }
-
-  .awning {
-    height: 3.6rem;
-  }
-
-  .history-btn {
-    top: 0.5rem;
-    right: 0.6rem;
-    width: 34px;
-  }
-
-  .hero {
-    padding: 1.6rem 0.8rem 2.4rem;
-  }
-
-  .btn-nav {
-    gap: 1.8rem;
-    margin-top: 2rem;
-  }
-
-  .btn {
-    font-size: 1.4rem;
-    padding: 0.4em 1em;
-  }
-
-  .coffe-img {
-    width: 88%;
-    margin: 0.5rem 0 1.5rem;
-  }
-
-  .panel {
-    padding: 0.6rem 1.2rem 1rem;
-  }
-
-  .title {
-    font-size: 44px;
-    margin-bottom: 0.8rem;
-  }
-
-  .field label {
-    font-size: 17px;
-  }
-
-  .field input {
-    height: 40px;
-    padding: 0 12px;
-  }
-
-  .btn-primary {
-    margin-top: 1.1rem;
-    font-size: 1.3rem;
-  }
-
-  .visual {
-    margin-top: 2rem;
-  }
-
-  .visual-img {
-    width: 100%;
-  }
-
-  .writing-base {
-    width: 96vw;
-    height: 78vh;
-    border-width: 3px;
-    border-radius: 1.1rem;
-  }
-
-  .table-img {
-    width: 190%;
-  }
-
-  .writing-form {
-    bottom: 10vh;
-  }
-
-  .pencil-sect img,
-  .brush-sect img {
-    max-width: 7vw;
-    max-height: 32vh;
-  }
-
-  .writing-input {
-    inset: 0.4rem;
-    padding: 0.7rem;
-    padding-bottom: 1.4rem;
-  }
-
-  .input-two {
-    gap: 0.4rem;
-  }
-
-  .mood img {
-    width: 32px;
-  }
-
-  .draw-tools {
-    padding: 0.4rem;
-    gap: 0.3rem;
-  }
-
-  .swatch,
-  .tool-btn {
-    width: 2.1rem;
-    height: 2.1rem;
-  }
-
-  .tool-btn {
-    font-size: 1rem;
-  }
-
-  .story-board {
-    padding: 24px 6px;
-  }
-
-  .story-board h1 {
-    font-size: 2.3rem;
-  }
-
-  .struk {
-    width: 46%;
-    padding: 1.1rem 0.8rem;
-  }
-
-  .struk-1 {
-    top: 72%;
-    left: 2%;
-    right: auto;
-  }
-  .struk-2 {
-    top: 82%;
-    left: auto;
-    right: 2%;
-  }
-  .struk-3 {
-    top: 110%;
-    left: 2%;
-    right: auto;
-  }
-  .struk-4 {
-    top: 120%;
-    left: auto;
-    right: 2%;
-  }
-
-  .top h4 {
-    font-size: 1.2rem;
-  }
-
-  .struk tr {
-    font-size: 0.68rem;
-  }
-
-  .sidebar {
-    padding: 0.8rem;
-    gap: 0.6rem;
-  }
-
-  .logo img {
-    width: 7.5rem;
-  }
-
-  .logout {
-    padding: 0.5rem 1rem;
-    font-size: 1.1rem;
-  }
-
-  .menu a {
-    padding: 0.5rem 0.8rem;
-    font-size: 1rem;
-  }
-
-  .menu img,
-  .logout img {
-    width: 1.2rem;
-  }
-
-  .main {
-    padding: 1.2rem 0.8rem 2.5rem;
-  }
-
-  .greeting {
-    font-size: 2.7rem;
-  }
-
-  .subtitle {
-    font-size: 1.3rem;
-  }
-
-  .card {
-    padding: 0.7rem 1.1rem;
-  }
-
-  .card strong {
-    font-size: 2.8rem;
-  }
-
-  .card p {
-    font-size: 1.2rem;
-  }
-
-  .search input,
-  .toolbar select {
-    height: 3.2rem;
-  }
-
-  .story {
-    padding: 0.8rem;
-  }
-
-  .story-text {
-    font-size: 1rem;
-  }
-
-  .action-btn {
-    padding: 0.5rem 1.2rem;
-    font-size: 1.2rem;
-  }
-
-  .option {
-    padding: 0.6rem 0.8rem;
-    gap: 0.6rem;
   }
 }
