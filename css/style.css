@@ -1600,59 +1600,90 @@ body {
   color: #6e6256;
 }
 
+/* Matikan pseudo-element kertas kusut bawaan .struk yang tingginya kaku */
+.history-struk.struk::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Pasang tekstur kertas langsung di kotak struk agar tingginya 100% fleksibel */
 .history-struk.struk {
   position: relative !important;
   inset: auto !important;
   translate: none !important;
   transform: none !important;
   margin: 0 auto !important;
-  width: min(88vw, 24rem) !important;
-  max-width: 24rem !important;
+  width: min(90vw, 32rem) !important;
+  max-width: 32rem !important;
   height: auto !important;
-  min-height: 36rem;
+  min-height: 0 !important;
   aspect-ratio: auto !important;
-  padding: 2.6rem 2rem !important;
+  padding: 2.8rem 2.2rem 2.6rem !important;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  gap: 0.4rem;
+  background-image: url("../assets/paper.svg") !important; /* sesuaikan nama file aset kertas strukmu */
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
   z-index: 2;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 }
-
 .history-struk.struk:hover {
   transform: translateY(-4px) !important;
 }
 
+.history-struk .top {
+  width: 100%;
+}
+
+.history-struk .struk-img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  border-radius: 0.8rem;
+  margin: 0.8rem 0 0.4rem !important;
+}
+
 .history-struk .top h4 {
-  font-size: 1.8rem;
-  margin-bottom: 0.6rem;
+  font-size: clamp(1.8rem, 4vw, 2.2rem) !important;
+  margin-bottom: 0.8rem;
   text-align: center;
 }
 
 .history-struk .top span {
   display: block;
-  font-size: 1.35rem;
-  line-height: 1.35;
+  font-size: clamp(1.3rem, 3vw, 1.5rem) !important;
+  line-height: 1.45;
   text-align: center;
   overflow-wrap: anywhere;
 }
 
 .history-struk .struk-img {
-  width: 100%;
-  max-height: 14rem;
+  position: static !important;
+  inset: auto !important;
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
   object-fit: contain;
-  margin-top: 0.6rem;
+  border-radius: 0.8rem;
+  margin: 0.8rem 0 0.4rem !important;
 }
 
 .history-struk table {
   width: 100%;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  border-collapse: collapse;
+}
+
+.history-struk tr,
+.history-struk td,
+.history-struk th {
+  font-size: clamp(1.2rem, 2.8vw, 1.4rem) !important;
+  line-height: 1.55 !important;
 }
 
 .history-struk td.right {
@@ -1661,7 +1692,7 @@ body {
 }
 
 .history-struk .line {
-  margin-block: 0.8rem;
+  margin-block: 0.9rem !important;
 }
 
 .history-likes {
@@ -1669,7 +1700,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  font-size: 1.35rem;
+  font-size: clamp(1.35rem, 3vw, 1.55rem) !important;
 }
 
 .history-likes i {
@@ -1677,19 +1708,19 @@ body {
 }
 
 .history-struk .barcode {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   text-align: center;
 }
 
 .history-struk .barcode img {
-  width: 75%;
-  max-width: 15rem;
-  margin: 0 auto 0.3rem;
+  width: 80% !important;
+  max-width: 18rem !important;
+  margin: 0 auto 0.4rem;
   display: block;
 }
 
 .history-struk .barcode p {
-  font-size: 0.85rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem) !important;
   margin: 0;
 }
 
@@ -1748,7 +1779,75 @@ body {
 
 /* ---------- Modal Baca Cerita Penuh (Board & History) ---------- */
 .wadah-struk .struk {
-  cursor: pointer;
+  padding: calc(var(--w) * 0.12) calc(var(--w) * 0.08) calc(var(--w) * 0.14) !important;
+  height: auto !important;
+  overflow: visible;
+}
+
+.wadah-struk .struk:hover {
+  z-index: 2;
+  transform: translateY(-5px);
+}
+
+.wadah-struk .top {
+  max-width: 100%;
+}
+
+
+.wadah-struk .top span {
+  font-size: calc(var(--w) * 0.041);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.wadah-struk .struk tr {
+  font-size: calc(var(--w) * 0.03);
+}
+
+.wadah-struk .struk button {
+  font-size: calc(var(--w) * 0.058);
+}
+
+.wadah-struk .likeCount {
+  font-size: calc(var(--w) * 0.047);
+}
+/* Perkecil batas tinggi gambar di Story Board agar tidak mendorong isi ke bawah */
+.wadah-struk .struk-img {
+  width: 100%;
+  max-height: calc(var(--w) * 0.19) !important;
+  object-fit: contain;
+  margin-bottom: calc(var(--w) * 0.015);
+}
+
+/* Atur padding atas-bawah .wadah-struk .struk dan rapatkan jarak antar bagian */
+.wadah-struk .struk {
+  padding: calc(var(--w) * 0.09) calc(var(--w) * 0.075) calc(var(--w) * 0.1) !important;
+  height: auto !important;
+  justify-content: center;
+  gap: calc(var(--w) * 0.012);
+}
+
+.wadah-struk .top h4 {
+  font-size: calc(var(--w) * 0.085);
+  margin-bottom: calc(var(--w) * 0.02);
+}
+
+.wadah-struk .line {
+  margin-block: calc(var(--w) * 0.018);
+}
+
+.wadah-struk .barcode {
+  margin-top: calc(var(--w) * 0.025);
+}
+
+.wadah-struk .barcode img {
+  width: 45%;
+}
+
+.wadah-struk .barcode p {
+  font-size: calc(var(--w) * 0.026);
+  margin-top: calc(var(--w) * 0.01);
+  margin-bottom: 0;
 }
 
 .story-modal {
@@ -1901,69 +2000,24 @@ body {
     --w: 42cqw;
   }
 }
-
-.wadah-struk .struk:hover {
-  z-index: 2;
-  transform: translateY(-5px);
-}
-
-.wadah-struk .top {
-  max-width: 100%;
-}
-
-.wadah-struk .top h4 {
-  font-size: calc(var(--w) * 0.1);
-  margin-bottom: calc(var(--w) * 0.035);
-}
-
-.wadah-struk .top span {
-  font-size: calc(var(--w) * 0.041);
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.wadah-struk .struk tr {
-  font-size: calc(var(--w) * 0.03);
-}
-
-.wadah-struk .line {
-  margin-block: calc(var(--w) * 0.03);
-}
-
-.wadah-struk .struk button {
-  font-size: calc(var(--w) * 0.058);
-}
-
-.wadah-struk .likeCount {
-  font-size: calc(var(--w) * 0.047);
-}
-
-.wadah-struk .barcode {
-  margin-top: calc(var(--w) * 0.06);
-}
-
-.wadah-struk .barcode p {
-  font-size: calc(var(--w) * 0.03);
-}
-
-.wadah-struk .struk-img {
-  max-height: calc(var(--w) * 0.3);
-  object-fit: contain;
-}
-
 .struk {
   position: absolute;
   background-image: url("/assets/paper.svg");
-  translate: -50% -50%;
-  transform: rotate(var(--rot, 0deg));
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  display: grid;
-  padding: 2rem 1.8rem;
-  color: #000000;
+  translate: -50% -50%;
+  transform: rotate(var(--rot, 0deg));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   width: 20%;
   max-width: 360px;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 2rem 1.8rem;
+  color: #000000;
   box-sizing: border-box;
+  overflow: hidden;
   transition:
     0.3s ease,
     filter 0.3s ease;
@@ -1999,9 +2053,15 @@ body {
   filter: drop-shadow(0.4rem 0.4rem 0.2rem rgba(0, 0, 0, 0.45));
 }
 
+.struk .struk-img {
+  width: 100%;
+  max-height: 9rem;
+  object-fit: contain;
+  border-radius: 0.6rem;
+}
+
 .line {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
+  margin-block: 0.5rem;
   width: 100%;
   height: 0.8px;
   background-color: #000000;
@@ -2053,7 +2113,7 @@ body {
 
 .barcode {
   text-align: center;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .barcode img {
@@ -2064,6 +2124,7 @@ body {
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.5rem;
   font-weight: 600;
+  margin-bottom: 0;
 }
 
 @media (max-width: 1200px) {
@@ -2097,6 +2158,26 @@ body {
 /* ==========================================================================
    11. ADMIN (DASHBOARD)
    ========================================================================== */
+
+   /* Hilangkan border bawaan global button di halaman Dashboard Admin */
+.dashboard button,
+.admin-panel button,
+.action-btn,
+.status-btn,
+.stat-card {
+  border: none !important;
+  outline: none;
+}
+
+/* Hapus border default browser pada tombol Change Story Status */
+[class*="status"] button,
+[class*="story"] button,
+[class*="admin"] button,
+[class*="dash"] button {
+  border: none !important;
+  outline: none;
+}
+
 .admin {
   --font-display: "ZT Formom", "Times New Roman", serif;
   --font-body:
