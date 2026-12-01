@@ -1,6 +1,4 @@
-/* ==========================================================================
-   STORY.CO - style.css
-
+/* 
    DAFTAR ISI
    1.  Variabel & reset
    2.  Font
@@ -15,11 +13,7 @@
    11. Admin (dashboard)
    12. Gambar cerita (dashboard & board)
    13. Responsive
-   ========================================================================== */
-
-/* ==========================================================================
-   1. VARIABEL & RESET
-   ========================================================================== */
+   */
 :root {
   --brown: #512524;
   --mocca: #7e4146;
@@ -1803,6 +1797,12 @@ body {
   margin-bottom: calc(var(--w) * 0.02);
 }
 
+/* Sembunyikan gambar & teks alt "Drawing story" otomatis jika tidak ada gambar */
+.struk-img:not([src]),
+.struk-img[hidden] {
+  display: none !important;
+}
+
 .wadah-struk .line {
   margin-block: calc(var(--w) * 0.018);
 }
@@ -2130,7 +2130,6 @@ body {
    11. ADMIN (DASHBOARD)
    ========================================================================== */
 
-/* Hilangkan border bawaan global button di halaman Dashboard Admin */
 .dashboard button,
 .admin-panel button,
 .action-btn,
@@ -2140,7 +2139,6 @@ body {
   outline: none;
 }
 
-/* Hapus border default browser pada tombol Change Story Status */
 [class*="status"] button,
 [class*="story"] button,
 [class*="admin"] button,
@@ -3298,13 +3296,11 @@ body {
   }
 }
 
-/* ---------- <= 617px (HP) ---------- */
 @media (max-width: 617px) {
   html {
     font-size: 12px;
   }
 
-  /* Home: Awning & History Button */
   .awning {
     width: 100%;
     height: clamp(6.5rem, 15vh, 8.5rem);
@@ -3336,7 +3332,6 @@ body {
     display: block;
   }
 
-  /* Home: Hero & Judul di Tengah, Kopi Setengah di Bawah */
   .hero-sect {
     min-height: 76svh;
     display: flex;
@@ -3438,7 +3433,7 @@ body {
     height: 5rem;
   }
 
-  /* Sign Up / Sign In HP */
+  /* Sign In HP */
   .page {
     display: flex;
     flex-direction: column;
@@ -3529,7 +3524,6 @@ body {
     object-fit: contain;
   }
 
-  /* Write Story: HP (Selaras dengan <= 768px, stabil saat keyboard muncul) */
   .write-sect {
     height: 100svh;
     min-height: 100svh;
@@ -3659,7 +3653,6 @@ body {
     padding: 0.45em 1.6em;
   }
 
-  /* Grid Menu Minuman di HP biar muat rapi di panel 45svh */
   .menu-title {
     margin-bottom: 0.5rem;
     font-size: 1.9rem;
@@ -3673,7 +3666,6 @@ body {
     width: clamp(54px, 15vw, 74px);
   }
 
-  /* Toolbar Gambar (Canvas) di HP */
   .draw-bar {
     flex-wrap: wrap;
     justify-content: center;
@@ -3827,6 +3819,19 @@ body {
     height: auto;
     overflow: visible;
     padding: 1.4rem 1.2rem 3rem;
+  }
+
+  html,
+  body,
+  .main {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  .main::-webkit-scrollbar {
+    display: none;
   }
 
   .greeting {
