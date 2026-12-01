@@ -1424,33 +1424,6 @@ body {
   color: var(--ink, #2b1b14);
 }
 
-/* Perbesar teks & proporsi struk khusus di halaman History */
-.history-sect .struk {
-  position: relative;
-  width: min(38rem, 90vw);
-  height: auto;
-  min-height: auto;
-  padding: 3rem 2.2rem 2.8rem;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-
-/* Kembalikan .struk-img sebagai gambar hasil drawing di dalam .top */
-.history-sect .struk-img {
-  position: static;
-  inset: auto;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 0.8rem;
-  margin-bottom: 1.2rem;
-  z-index: auto;
-  pointer-events: auto;
-}
-
-.history-sect .struk tr,
 .history-sect .struk td,
 .history-sect .struk th {
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
@@ -1599,65 +1572,61 @@ body {
   border-color: #bfb2a3;
   color: #6e6256;
 }
-
-/* Matikan pseudo-element kertas kusut bawaan .struk yang tingginya kaku */
-.history-struk.struk::before {
+/* Hilangkan pseudo-element kertas kusut bawaan .struk */
+.history-struk.struk::before,
+.history-struk.struk::after {
   content: none !important;
   display: none !important;
 }
 
-/* Pasang tekstur kertas langsung di kotak struk agar tingginya 100% fleksibel */
+/* Preview struk History: kotak putih kekreman yang fleksibel mengikuti isi */
 .history-struk.struk {
   position: relative !important;
   inset: auto !important;
   translate: none !important;
   transform: none !important;
   margin: 0 auto !important;
-  width: min(90vw, 32rem) !important;
-  max-width: 32rem !important;
+  width: min(90vw, 34rem) !important;
+  max-width: 34rem !important;
   height: auto !important;
   min-height: 0 !important;
   aspect-ratio: auto !important;
-  padding: 2.8rem 2.2rem 2.6rem !important;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  background-image: url("../assets/paper.svg") !important; /* sesuaikan nama file aset kertas strukmu */
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
-  background-position: center !important;
+  padding: 2.8rem 2.2rem 2.4rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.4rem !important;
+  background-image: none !important;
+  background-color: #fffcf5 !important;
+  border: 1.5px solid #e2d5c4 !important;
+  border-radius: 1.4rem !important;
+  box-shadow: 0 12px 28px rgba(47, 14, 13, 0.08) !important;
+  overflow: visible !important;
   z-index: 2;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .history-struk.struk:hover {
   transform: translateY(-4px) !important;
+  box-shadow: 0 16px 34px rgba(47, 14, 13, 0.13) !important;
 }
 
 .history-struk .top {
-  width: 100%;
-}
-
-.history-struk .struk-img {
-  display: block;
   width: 100% !important;
   max-width: 100% !important;
-  height: auto !important;
-  max-height: none !important;
-  object-fit: contain;
-  border-radius: 0.8rem;
-  margin: 0.8rem 0 0.4rem !important;
+  margin: 0 !important;
 }
 
 .history-struk .top h4 {
   font-size: clamp(1.8rem, 4vw, 2.2rem) !important;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.8rem !important;
   text-align: center;
 }
 
 .history-struk .top span {
-  display: block;
+  display: block !important;
   font-size: clamp(1.3rem, 3vw, 1.5rem) !important;
-  line-height: 1.45;
+  line-height: 1.45 !important;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -1665,17 +1634,18 @@ body {
 .history-struk .struk-img {
   position: static !important;
   inset: auto !important;
-  display: block;
+  display: block !important;
   width: 100% !important;
+  max-width: 100% !important;
   height: auto !important;
   max-height: none !important;
-  object-fit: contain;
+  object-fit: contain !important;
   border-radius: 0.8rem;
-  margin: 0.8rem 0 0.4rem !important;
+  margin: 0.6rem 0 0.4rem !important;
 }
 
 .history-struk table {
-  width: 100%;
+  width: 100% !important;
   border-collapse: collapse;
 }
 
@@ -1692,7 +1662,7 @@ body {
 }
 
 .history-struk .line {
-  margin-block: 0.9rem !important;
+  margin-block: 0.8rem !important;
 }
 
 .history-likes {
@@ -1708,20 +1678,20 @@ body {
 }
 
 .history-struk .barcode {
-  margin-top: 1.2rem;
+  margin-top: 1rem !important;
   text-align: center;
 }
 
 .history-struk .barcode img {
-  width: 80% !important;
-  max-width: 18rem !important;
-  margin: 0 auto 0.4rem;
-  display: block;
+  width: 75% !important;
+  max-width: 17rem !important;
+  margin: 0 auto 0.4rem !important;
+  display: block !important;
 }
 
 .history-struk .barcode p {
   font-size: clamp(0.95rem, 2.2vw, 1.1rem) !important;
-  margin: 0;
+  margin: 0 !important;
 }
 
 .history-actions {
@@ -3933,3 +3903,4 @@ body {
     gap: 0.8rem;
   }
 }
+
