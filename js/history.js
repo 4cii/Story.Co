@@ -1,17 +1,29 @@
-const codeBox      = document.getElementById("code-box");
-const codeForm     = document.getElementById("code-form");
-const codeInput    = document.getElementById("code-input");
-const codeError    = document.getElementById("code-error");
-const resultBox    = document.getElementById("history-result");
+const codeBox = document.getElementById("code-box");
+const codeForm = document.getElementById("code-form");
+const codeInput = document.getElementById("code-input");
+const codeError = document.getElementById("code-error");
+const resultBox = document.getElementById("history-result");
 const statusBanner = document.getElementById("status-banner");
-const searchAgain  = document.getElementById("search-again");
-const goBoardLink  = document.getElementById("go-board");
+const searchAgain = document.getElementById("search-again");
+const goBoardLink = document.getElementById("go-board");
 
 const STATUS_INFO = {
-  waiting:   { text: "⏳ Your story is waiting for admin review.", class: "is-waiting" },
-  attention: { text: "🔍 Your story is currently under closer review.", class: "is-attention" },
-  published: { text: "✨ Your story is live on the Story Board!", class: "is-published" },
-  deleted:   { text: "🗑️ This story was removed from the board.", class: "is-deleted" },
+  waiting: {
+    text: "⏳ Your story is waiting for admin review.",
+    class: "is-waiting",
+  },
+  attention: {
+    text: "🔍 Your story is currently under closer review.",
+    class: "is-attention",
+  },
+  published: {
+    text: "✨ Your story is live on the Story Board!",
+    class: "is-published",
+  },
+  deleted: {
+    text: "🗑️ This story was removed from the board.",
+    class: "is-deleted",
+  },
 };
 
 function tampilkanStrukHistory(c) {
@@ -37,12 +49,22 @@ function tampilkanStrukHistory(c) {
   }
 
   // Detail struk
-  document.getElementById("res-code").textContent  = c.code;
-  document.getElementById("res-date").textContent  = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-  document.getElementById("res-day").textContent   = d.toLocaleDateString("en-US", { weekday: "long" });
-  document.getElementById("res-time").textContent  = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  document.getElementById("res-mood").textContent  = c.mood || "-";
-  document.getElementById("res-order").textContent = `01 x ${c.drink || "Coffee"}`;
+  document.getElementById("res-code").textContent = c.code;
+  document.getElementById("res-date").textContent = d.toLocaleDateString(
+    "en-GB",
+    { day: "numeric", month: "long", year: "numeric" },
+  );
+  document.getElementById("res-day").textContent = d.toLocaleDateString(
+    "en-US",
+    { weekday: "long" },
+  );
+  document.getElementById("res-time").textContent = d.toLocaleTimeString(
+    "en-US",
+    { hour: "2-digit", minute: "2-digit", hourCycle: "h23" },
+  );
+  document.getElementById("res-mood").textContent = c.mood || "-";
+  document.getElementById("res-order").textContent =
+    `01 x ${c.drink || "Coffee"}`;
   document.getElementById("res-likes").textContent = c.likes || 0;
 
   // Tombol menuju board hanya muncul jika sudah di-publish
@@ -72,11 +94,12 @@ if (codeForm) {
     // Pastikan mengambil data terbaru dari localStorage
     muatData();
     const ditemukan = daftarCerita.find(
-      (c) => String(c.code || "").toUpperCase() === query
+      (c) => String(c.code || "").toUpperCase() === query,
     );
 
     if (!ditemukan) {
-      codeError.textContent = "Code not found. Check your receipt code and try again.";
+      codeError.textContent =
+        "Code not found. Check your receipt code and try again.";
       codeInput.focus();
       return;
     }

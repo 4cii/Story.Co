@@ -1603,7 +1603,9 @@ body {
   overflow: visible !important;
   z-index: 2;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .history-struk.struk:hover {
@@ -1762,7 +1764,6 @@ body {
 .wadah-struk .top {
   max-width: 100%;
 }
-
 
 .wadah-struk .top span {
   font-size: calc(var(--w) * 0.041);
@@ -2129,7 +2130,7 @@ body {
    11. ADMIN (DASHBOARD)
    ========================================================================== */
 
-   /* Hilangkan border bawaan global button di halaman Dashboard Admin */
+/* Hilangkan border bawaan global button di halaman Dashboard Admin */
 .dashboard button,
 .admin-panel button,
 .action-btn,
@@ -2922,8 +2923,7 @@ body {
 
   .btn-primary {
     margin-top: 2rem;
-
-  }/* ----- write story (<= 768px) ----- */
+  } /* ----- write story (<= 768px) ----- */
   .write-sect {
     min-height: 100vh;
     min-height: 100dvh;
@@ -3009,7 +3009,7 @@ body {
     right: auto;
     width: auto;
     max-width: 85px;
-    height: 18svh;      /* Tinggi dikunci pas sisa ruang di bawah tombol Send */
+    height: 18svh; /* Tinggi dikunci pas sisa ruang di bawah tombol Send */
     max-height: 150px;
     object-fit: contain;
     transform: translateY(0); /* Hapus offset ke bawah agar tidak ke-cut */
@@ -3036,7 +3036,7 @@ body {
   .menu-item img {
     width: clamp(56px, 16vw, 76px);
   }
-  
+
   .success-panel {
     padding: 1rem;
     gap: 1rem;
@@ -3903,4 +3903,3 @@ body {
     gap: 0.8rem;
   }
 }
-

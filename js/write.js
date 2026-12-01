@@ -3,8 +3,8 @@ const scribbles = [
   "../assets/oret-ijo2.png",
   "../assets/oret-kuning2.png",
   "../assets/oret-oren.png",
-  "../assets/oret-merah.png"
-].map(src => new URL(src, document.currentScript.src).href);
+  "../assets/oret-merah.png",
+].map((src) => new URL(src, document.currentScript.src).href);
 
 scribbles.forEach((src) => {
   const img = new Image();
@@ -30,7 +30,6 @@ document.querySelectorAll(".btn").forEach((btn) => {
   btn.addEventListener("focus", pickScribble);
 });
 
-
 // Buku menu membuka kartu (writing sect)
 const bookBtn = document.getElementById("book-btn");
 const writingForm = document.querySelector(".writing-form");
@@ -44,7 +43,6 @@ if (bookBtn && writingForm) {
     }, 700);
   });
 }
-
 
 // 3. STEP 1 -> STEP 2 -> PANEL SUKSES
 const storyForm = document.getElementById("story-form");
@@ -76,7 +74,8 @@ if (storyForm && menuForm) {
 
   let draftPayload = null;
   let mode = "write";
-  let color = document.querySelector('.swatch[aria-pressed="true"]').dataset.color;
+  let color = document.querySelector('.swatch[aria-pressed="true"]').dataset
+    .color;
   const brushSize = 5;
   const strokes = [];
   let redoStack = [];
@@ -188,7 +187,10 @@ if (storyForm && menuForm) {
 
   const toPoint = (e) => {
     const r = canvasWrap.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    return {
+      x: (e.clientX - r.left) / r.width,
+      y: (e.clientY - r.top) / r.height,
+    };
   };
 
   function updateTools() {
@@ -333,7 +335,8 @@ if (storyForm && menuForm) {
     menuStep.hidden = true;
     orderBtn.hidden = true;
     if (storyCodeEl) storyCodeEl.textContent = kode;
-    if (copyHintEl) copyHintEl.textContent = "Tap the code to copy it. We can't recover it.";
+    if (copyHintEl)
+      copyHintEl.textContent = "Tap the code to copy it. We can't recover it.";
     if (successPanel) successPanel.hidden = false;
   }
 
@@ -369,7 +372,8 @@ if (storyForm && menuForm) {
 
     try {
       await navigator.clipboard.writeText(kode);
-      if (copyHintEl) copyHintEl.textContent = "Copied! Save it somewhere safe.";
+      if (copyHintEl)
+        copyHintEl.textContent = "Copied! Save it somewhere safe.";
     } catch {
       if (copyHintEl) copyHintEl.textContent = `Code: ${kode} (copy manually)`;
     }

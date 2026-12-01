@@ -27,7 +27,12 @@
             required
           />
 
-          <p class="code-error" id="code-error" role="status" aria-live="polite"></p>
+          <p
+            class="code-error"
+            id="code-error"
+            role="status"
+            aria-live="polite"
+          ></p>
 
           <button type="submit" class="enter-btn">Enter →</button>
         </form>
@@ -96,23 +101,39 @@
       </section>
     </div>
     <!-- Modal Baca Cerita Penuh -->
-      <div class="story-modal" id="history-modal" role="dialog" aria-modal="true" hidden>
-        <div class="story-modal-card">
-          <button type="button" class="modal-back-btn" id="history-modal-close" aria-label="Close story">
-            <img src="assets/back-btn.png" alt="Back" />
-          </button>
+    <div
+      class="story-modal"
+      id="history-modal"
+      role="dialog"
+      aria-modal="true"
+      hidden
+    >
+      <div class="story-modal-card">
+        <button
+          type="button"
+          class="modal-back-btn"
+          id="history-modal-close"
+          aria-label="Close story"
+        >
+          <img src="assets/back-btn.png" alt="Back" />
+        </button>
 
-          <div class="story-modal-body">
-            <p class="story-modal-text" id="history-modal-text"></p>
-            <img class="story-modal-img" id="history-modal-img" alt="Drawing story" hidden />
-          </div>
+        <div class="story-modal-body">
+          <p class="story-modal-text" id="history-modal-text"></p>
+          <img
+            class="story-modal-img"
+            id="history-modal-img"
+            alt="Drawing story"
+            hidden
+          />
+        </div>
 
-          <div class="modal-like-btn" style="cursor: default;">
-            <i class="ri-heart-fill"></i>
-            <span id="history-modal-likes">0</span>
-          </div>
+        <div class="modal-like-btn" style="cursor: default">
+          <i class="ri-heart-fill"></i>
+          <span id="history-modal-likes">0</span>
         </div>
       </div>
+    </div>
     <script src="js/data.js"></script>
     <script src="js/history.js"></script>
   </body>

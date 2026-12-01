@@ -2,10 +2,22 @@ const ADMIN_NAME = "Kharim";
 const OPEN_CLASS = "open";
 
 const VIEWS = {
-  "#overview":          { statuses: [STATUS.WAITING, STATUS.ATTENTION], subtitle: "Today's view" },
-  "#urgent-cases":      { statuses: [STATUS.ATTENTION],                 subtitle: "Stories that need a closer look" },
-  "#published-stories": { statuses: [STATUS.PUBLISHED],                 subtitle: "Stories on the board" },
-  "#delete-stories":    { statuses: [STATUS.DELETED],                   subtitle: "Deleted stories" },
+  "#overview": {
+    statuses: [STATUS.WAITING, STATUS.ATTENTION],
+    subtitle: "Today's view",
+  },
+  "#urgent-cases": {
+    statuses: [STATUS.ATTENTION],
+    subtitle: "Stories that need a closer look",
+  },
+  "#published-stories": {
+    statuses: [STATUS.PUBLISHED],
+    subtitle: "Stories on the board",
+  },
+  "#delete-stories": {
+    statuses: [STATUS.DELETED],
+    subtitle: "Deleted stories",
+  },
 };
 
 const LABEL = {
@@ -23,8 +35,10 @@ if (list && tpl) {
   const searchInput = document.querySelector(".search input");
 
   const currentView = () => VIEWS[location.hash] || VIEWS["#overview"];
-  const hitung = (status) => daftarCerita.filter((c) => c.status === status).length;
-  const isToday = (ts) => !!ts && new Date(ts).toDateString() === new Date().toDateString();
+  const hitung = (status) =>
+    daftarCerita.filter((c) => c.status === status).length;
+  const isToday = (ts) =>
+    !!ts && new Date(ts).toDateString() === new Date().toDateString();
 
   function timeAgo(ts) {
     const m = Math.floor((Date.now() - ts) / 60000);
@@ -45,7 +59,9 @@ if (list && tpl) {
     isi("count-attention", hitung(STATUS.ATTENTION));
     isi(
       "count-published",
-      daftarCerita.filter((c) => c.status === STATUS.PUBLISHED && isToday(c.publishedAt)).length
+      daftarCerita.filter(
+        (c) => c.status === STATUS.PUBLISHED && isToday(c.publishedAt),
+      ).length,
     );
   }
 
@@ -76,7 +92,10 @@ if (list && tpl) {
       note.hidden = false;
     }
 
-    if (c.type === "drawing" && String(c.story || "").startsWith("data:image/")) {
+    if (
+      c.type === "drawing" &&
+      String(c.story || "").startsWith("data:image/")
+    ) {
       f("text").remove();
       f("image").src = c.story;
       f("image").hidden = false;
@@ -89,7 +108,8 @@ if (list && tpl) {
 
     el.querySelectorAll(".option").forEach((o) => {
       const restore = o.classList.contains("option-restore");
-      const bisaRestore = c.status === STATUS.DELETED || c.status === STATUS.PUBLISHED;
+      const bisaRestore =
+        c.status === STATUS.DELETED || c.status === STATUS.PUBLISHED;
       o.hidden = o.dataset.status === c.status || (restore && !bisaRestore);
     });
 
@@ -106,7 +126,8 @@ if (list && tpl) {
       .filter((c) => mood === "all" || (c.mood || "").toLowerCase() === mood)
       .filter((c) => {
         if (!q) return true;
-        const teks = c.type === "text" ? String(c.story || "").toLowerCase() : "";
+        const teks =
+          c.type === "text" ? String(c.story || "").toLowerCase() : "";
         return teks.includes(q) || String(c.code).toLowerCase().includes(q);
       })
       .sort((a, b) => b.createdAt - a.createdAt);
@@ -123,7 +144,9 @@ if (list && tpl) {
     document.getElementById("title").textContent = `Greetings, ${ADMIN_NAME}.`;
     document.getElementById("subtitle").textContent = view.subtitle;
     document.querySelectorAll(".menu a").forEach((a) => {
-      const aktif = (a.getAttribute("href") || "#overview") === (location.hash || "#overview");
+      const aktif =
+        (a.getAttribute("href") || "#overview") ===
+        (location.hash || "#overview");
       a.classList.toggle("active", aktif);
       if (aktif) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -145,7 +168,11 @@ if (list && tpl) {
     const opt = e.target.closest(".option");
     if (opt) {
       const status = opt.dataset.status;
-      if (status === STATUS.DELETED && !confirm("Move this story to Delete Stories?")) return;
+      if (
+        status === STATUS.DELETED &&
+        !confirm("Move this story to Delete Stories?")
+      )
+        return;
       if (ubahStatus(card.dataset.id, status)) render();
       return;
     }

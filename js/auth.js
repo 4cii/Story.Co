@@ -1,11 +1,11 @@
 const KUNCI_AUTH = "STORY_CO_ADMIN_SESSION";
-const LOGIN_PAGE = "sign-in.html";      // sesuaikan dengan nama file halaman Sign In kamu
+const LOGIN_PAGE = "sign-in.html"; // sesuaikan dengan nama file halaman Sign In kamu
 const DASHBOARD_PAGE = "dashboard.html";
 
 // Daftar akun admin yang diizinkan
 const ADMIN_ACCOUNTS = [
   { email: "kharim@story.co", password: "123", name: "Kharim" },
-  { email: "admin@story.co",  password: "123", name: "Admin" },
+  { email: "admin@story.co", password: "123", name: "Admin" },
 ];
 
 function getAdminSession() {
@@ -25,10 +25,10 @@ if (signInForm) {
     window.location.replace(DASHBOARD_PAGE);
   }
 
-  const nameInput  = document.getElementById("name");
+  const nameInput = document.getElementById("name");
   const emailInput = document.getElementById("email");
-  const passInput  = document.getElementById("password");
-  const errorEl    = document.getElementById("auth-error");
+  const passInput = document.getElementById("password");
+  const errorEl = document.getElementById("auth-error");
 
   signInForm.addEventListener("input", () => {
     if (errorEl) errorEl.textContent = "";
@@ -37,12 +37,12 @@ if (signInForm) {
   signInForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const nameVal  = nameInput.value.trim();
+    const nameVal = nameInput.value.trim();
     const emailVal = emailInput.value.trim().toLowerCase();
-    const passVal  = passInput.value;
+    const passVal = passInput.value;
 
     const cocok = ADMIN_ACCOUNTS.find(
-      (acc) => acc.email.toLowerCase() === emailVal && acc.password === passVal
+      (acc) => acc.email.toLowerCase() === emailVal && acc.password === passVal,
     );
 
     if (!cocok) {
@@ -56,7 +56,7 @@ if (signInForm) {
     // Simpan sesi (pakai nama yang diketik di form, atau nama default akun)
     sessionStorage.setItem(
       KUNCI_AUTH,
-      JSON.stringify({ name: nameVal || cocok.name, email: cocok.email })
+      JSON.stringify({ name: nameVal || cocok.name, email: cocok.email }),
     );
 
     window.location.href = DASHBOARD_PAGE;

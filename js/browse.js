@@ -22,9 +22,9 @@ if (listEl && tpl) {
   /* ---------- ukuran grid responsif ---------- */
   function getUkuranGrid() {
     const w = window.innerWidth;
-    if (w <= 600) return { kolom: 2, baris: 1 };   // HP: 2 kartu
-    if (w <= 1024) return { kolom: 2, baris: 2 };  // Tablet: 4 kartu
-    return { kolom: 3, baris: 2 };                 // Desktop: 6 kartu
+    if (w <= 600) return { kolom: 2, baris: 1 }; // HP: 2 kartu
+    if (w <= 1024) return { kolom: 2, baris: 2 }; // Tablet: 4 kartu
+    return { kolom: 3, baris: 2 }; // Desktop: 6 kartu
   }
 
   /* ---------- utilitas ---------- */
@@ -57,7 +57,9 @@ if (listEl && tpl) {
 
   function potong(teks, maks = MAKS_KARAKTER) {
     const huruf = [...String(teks).trim().replace(/\s+/g, " ")];
-    return huruf.length > maks ? huruf.slice(0, maks).join("").trimEnd() + "…" : huruf.join("");
+    return huruf.length > maks
+      ? huruf.slice(0, maks).join("").trimEnd() + "…"
+      : huruf.join("");
   }
 
   /* ---------- memilih cerita ---------- */
@@ -67,7 +69,10 @@ if (listEl && tpl) {
     const lama = shuffle(published.filter((c) => last.includes(c.id)));
     const hasil = [...baru, ...lama].slice(0, n);
 
-    tulisJSON(KUNCI_LAST, hasil.map((c) => c.id));
+    tulisJSON(
+      KUNCI_LAST,
+      hasil.map((c) => c.id),
+    );
     return hasil;
   }
 
@@ -75,7 +80,8 @@ if (listEl && tpl) {
   function tampilLike(btn, aktif, jumlah) {
     if (!btn) return;
     btn.setAttribute("aria-pressed", String(aktif));
-    btn.querySelector(".heartIcon").className = `heartIcon ${aktif ? "ri-heart-fill" : "ri-heart-line"}`;
+    btn.querySelector(".heartIcon").className =
+      `heartIcon ${aktif ? "ri-heart-fill" : "ri-heart-line"}`;
     btn.querySelector(".likeCount").textContent = jumlah;
   }
 
@@ -89,7 +95,10 @@ if (listEl && tpl) {
     if (jumlah === null) return;
 
     const aktifBaru = !sudah;
-    tulisJSON(KUNCI_LIKED, aktifBaru ? [...liked, id] : liked.filter((x) => x !== id));
+    tulisJSON(
+      KUNCI_LIKED,
+      aktifBaru ? [...liked, id] : liked.filter((x) => x !== id),
+    );
 
     // Update tombol like di kartu papan (jika sedang tampil)
     const cardBtn = listEl.querySelector(`.struk[data-id="${id}"] .likeBtn`);
@@ -109,7 +118,10 @@ if (listEl && tpl) {
 
     el.dataset.id = c.id;
 
-    if (c.type === "drawing" && String(c.story || "").startsWith("data:image/")) {
+    if (
+      c.type === "drawing" &&
+      String(c.story || "").startsWith("data:image/")
+    ) {
       f("story").remove();
       f("image").src = c.story;
       f("image").hidden = false;
@@ -117,13 +129,25 @@ if (listEl && tpl) {
       f("story").textContent = `“${potong(c.story || "")}”`;
     }
 
-    f("date").textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    f("date").textContent = d.toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
     f("day").textContent = d.toLocaleDateString("en-US", { weekday: "long" });
-    f("time").textContent = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    f("time").textContent = d.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
     f("mood").textContent = c.mood || "-";
     f("order").textContent = `01 x ${c.drink || "Coffee"}`;
 
-    tampilLike(el.querySelector(".likeBtn"), liked.includes(c.id), c.likes || 0);
+    tampilLike(
+      el.querySelector(".likeBtn"),
+      liked.includes(c.id),
+      c.likes || 0,
+    );
     return el;
   }
 
@@ -156,7 +180,10 @@ if (listEl && tpl) {
     activeStoryId = id;
     const liked = bacaJSON(KUNCI_LIKED);
 
-    if (cerita.type === "drawing" && String(cerita.story || "").startsWith("data:image/")) {
+    if (
+      cerita.type === "drawing" &&
+      String(cerita.story || "").startsWith("data:image/")
+    ) {
       modalTextEl.hidden = true;
       modalImgEl.src = cerita.story;
       modalImgEl.hidden = false;
@@ -193,7 +220,9 @@ if (listEl && tpl) {
     if (emptyEl) emptyEl.hidden = published.length > 0;
     if (!published.length) return;
 
-    const cards = pilihCerita(published, maksStruk).map((c) => buatStruk(c, liked));
+    const cards = pilihCerita(published, maksStruk).map((c) =>
+      buatStruk(c, liked),
+    );
     letakkanAcak(cards, kolom, baris);
     listEl.append(...cards);
   }
